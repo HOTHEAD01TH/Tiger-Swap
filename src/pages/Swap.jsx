@@ -22,8 +22,7 @@ const Swap = () => {
   if (isLoading) return <LoadingRouter />;
 
   return (
-    <div className={`${isDark ? "bg-[#111827]" : "bg-white"}`}>
-    {/* <div> */}
+    <div className={`min-h-screen bg-cover bg-center bg-no-repeat ${isDark ? "bg-[#111827]" : "bg-white"}`} style={{ backgroundImage: "url('/src/assets/images/bg.png')" }}>
       {/* Navbar */}
       <SwapNavbar />
 

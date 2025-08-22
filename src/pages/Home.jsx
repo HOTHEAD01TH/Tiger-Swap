@@ -196,29 +196,31 @@ const Home = () => {
                   <CoolButton />
                 </div>
                 
-                <Button
-                  variant="outlined"
-                  sx={{
-                    height: 65,
-                    px: 8,
-                    border: '2px solid rgba(255, 255, 255, 0.2)',
-                    borderRadius: '10px',
-                    fontSize: '18px',
-                    fontWeight: '600',
-                    textTransform: 'none',
-                    width: 230,
-                    color: 'white',
-                    '&:hover': {
-                      border: '2px solid rgba(255, 193, 7, 0.4)',
-                      background: 'rgba(255, 193, 7, 0.05)',
-                      transform: 'translateY(-2px)',
-                    }
-                  }}
-                  onClick={() => navigate('/market')}
-                >
-                  <span className="font-crypto ">Markets</span>
-                  <ArrowRight className="ml-2 w-5 h-5" />
-                </Button>
+                <div className="w-full sm:w-auto flex justify-center sm:justify-end">
+                  <Button
+                    variant="outlined"
+                    sx={{
+                      height: 65,
+                      px: 8,
+                      border: '2px solid rgba(255, 255, 255, 0.2)',
+                      borderRadius: '10px',
+                      fontSize: '18px',
+                      fontWeight: '600',
+                      textTransform: 'none',
+                      width: 230,
+                      color: 'white',
+                      '&:hover': {
+                        border: '2px solid rgba(255, 193, 7, 0.4)',
+                        background: 'rgba(255, 193, 7, 0.05)',
+                        transform: 'translateY(-2px)',
+                      }
+                    }}
+                    onClick={() => navigate('/market')}
+                  >
+                    <span className="font-crypto ">Markets</span>
+                    <ArrowRight className="ml-2 w-5 h-5" />
+                  </Button>
+                </div>
               </div>
             </div>
 

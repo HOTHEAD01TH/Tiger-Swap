@@ -121,7 +121,7 @@ const SwapBox = () => {
                 },
               })}
             >
-              <Tab label="Swap" sx={{ minWidth: 0 }} />
+                             <Tab label="Swap" sx={{ minWidth: 0, fontFamily: "'Rajdhani', 'Orbitron', sans-serif" }} />
               {/* <Tab label="Limit" sx={{ minWidth: 0 }}  />
             <Tab label="P2P" sx={{ minWidth: 0 }}  /> */}
             </Tabs>
@@ -252,7 +252,7 @@ const SwapBox = () => {
 
           <div className={`rounded-xl p-3 mt-10 text-[15px] ${isDark ? `border-[2px] border-[#ffc107] bg-[#1a2333]/80` : `border-[2px] border-[#333] bg-[#f5f5f5]`}`}>
             <div className="flex justify-between">
-              <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"}`}>Route</p>
+                             <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} font-crypto`}>Route</p>
               <div className="flex">
                 <img src="/bsc.png" className="w-7 my-auto" />&nbsp;
                 <p className="my-auto bg-gradient-to-r from-yellow-500 to-orange-500 text-black p-[1px] px-[3px] rounded-lg font-medium">Accurate</p>
@@ -261,7 +261,7 @@ const SwapBox = () => {
                     onClick={() => setIsOpen(!isOpen)}
                     className="text-left my-auto rounded-md shadow-sm flex items-center"
                   >
-                    <p className={`my-auto ${isDark ? "text-[#aaaaaa]" : "text-[#222222]"}`}>{selected}</p>
+                                         <p className={`my-auto ${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} font-crypto`}>{selected}</p>
                     <ChevronDown className={`w-4 h-4 my-auto flex transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                   </button>
 
@@ -288,29 +288,29 @@ const SwapBox = () => {
             </div>
             <hr className={`my-3 ${isDark ? `border-[1px] border-[#ffc107]/30` : `border-[1px] border-[#333]/30`}`} />
             <div className="flex justify-between my-3">
-              <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} text-[13px]`}>Minimum Received</p>
+                             <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} text-[13px] font-crypto`}>Minimum Received</p>
               <div className="flex">
-                <p className=" text-[13px]">{(Number(fromToken.price)*Number(quantity)/Number(toToken.price)).toFixed(5)} {toToken?.name} (1%)</p>
+                                 <p className=" text-[13px] font-crypto">{(Number(fromToken.price)*Number(quantity)/Number(toToken.price)).toFixed(5)} {toToken?.name} (1%)</p>
                 <Pencil className={`w-4 h-4 my-auto ml-1 flex}`} />
               </div>
             </div>
             <div className="flex justify-between my-3">
-              <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} text-[13px]`}>Rate</p>
+                             <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} text-[13px] font-crypto`}>Rate</p>
               <div className="flex">
-                <p className=" text-[13px]">1 {fromToken?.name} ≈ {(Number(fromToken.price)/Number(toToken.price)).toFixed(5)} { toToken?.name }</p>
+                                 <p className=" text-[13px] font-crypto">1 {fromToken?.name} ≈ {(Number(fromToken.price)/Number(toToken.price)).toFixed(5)} { toToken?.name }</p>
                 <ArrowLeftRight className={`w-4 h-4 my-auto ml-1 flex`}/>
               </div>
             </div>
             <div className="flex justify-between my-3">
-              <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} text-[13px]`}>Network Fee</p>
+                             <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} text-[13px] font-crypto`}>Network Fee</p>
               <div className="flex">
-                <p>$0.0</p>
+                                 <p className="font-crypto">$0.0</p>
               </div>
             </div>
             <div className="flex justify-between my-3">
-              <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} border-b-[1px] border-dotted text-[13px]`}>Trading Fee</p>
+                             <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} border-b-[1px] border-dotted text-[13px] font-crypto`}>Trading Fee</p>
               <div className="flex">
-                <p>FREE</p>
+                                 <p className="font-crypto">FREE</p>
               </div>
             </div>   
           </div>
@@ -353,7 +353,7 @@ const SwapBox = () => {
               }}>
                 <ArrowLeft fontSize="small" />
               </IconButton>
-              <p className="flex w-full text-center justify-center">Swap settings</p>
+                             <p className="flex w-full text-center justify-center font-crypto">Swap settings</p>
             </Stack>
           </Stack>
 
@@ -369,9 +369,9 @@ const SwapBox = () => {
               }}>
                 <Menu fontSize="small" />
               </IconButton>
-              <p className="my-auto">Slippage tolerance</p>
+                             <p className="my-auto font-crypto">Slippage tolerance</p>
             </div>
-            <div className="flex my-auto">Auto</div>
+                         <div className="flex my-auto font-crypto">Auto</div>
           </div>
 
           <div className={`flex rounded-lg my-3 ${isDark ? "bg-[#1a2333] border border-[#ffc107]/20" : "bg-[#f5f5f5] border border-[#333]/20"} p-1 max-w-md`}>
@@ -403,15 +403,15 @@ const SwapBox = () => {
               }}>
                 <CircleOutlined fontSize="small" />
               </IconButton>
-              <p className="my-auto">Custom tokens</p>
+                             <p className="my-auto font-crypto">Custom tokens</p>
             </div>
-            <div className="flex my-auto">0</div>
+                         <div className="flex my-auto font-crypto">0</div>
           </div>
 
           <div className={`flex flex-col py-2 ${isDark ? "bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-[#ffc107]/20" : "bg-gradient-to-r from-gray-500/10 to-gray-600/10 border border-[#333]/20"} justify-center rounded-lg`}>
             <img className="w-[70px] mx-auto my-3" src="/support/setting.png" />
-            <p className="mx-auto text-[15px] my-1 text-[#eeeeee]">For extended settings</p>
-            <p className="mx-auto text-[15px] my-1 text-[#ffc107]">Open advanced mode</p>
+                         <p className="mx-auto text-[15px] my-1 text-[#eeeeee] font-crypto">For extended settings</p>
+             <p className="mx-auto text-[15px] my-1 text-[#ffc107] font-crypto">Open advanced mode</p>
           </div>
 
         </Paper>
