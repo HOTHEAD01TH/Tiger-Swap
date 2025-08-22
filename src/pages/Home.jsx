@@ -158,31 +158,30 @@ const Home = () => {
 
       <Navbar />
       
-      {/* Hero Section */}
-      <section className="relative pt-20 pb-32 overflow-hidden">
-        <div className="container mx-auto px-6">
-          <div className="flex flex-col lg:flex-row items-center gap-16">
-            {/* Left Content */}
-            <div className="flex-1 text-center lg:text-left lg:ml-16 lg:mt-16 animate-bounce-in-down">
-              <div className="mb-8">
-                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-500/30 rounded-full px-4 py-2 mb-6">
-                  <Star className="w-4 h-4 text-yellow-400" />
-                  
-                  <span className="text-sm text-gray-300 font-crypto">Trusted by 10M+ users worldwide</span>
-                </div>
-                
-                <h1 className="text-5xl lg:text-7xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-6 leading-tight font-crypto">
-                  The Future of
-                  <span className="block bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent">
-                    Crypto Trading
-                  </span>
-                </h1>
-                
-                <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-crypto">
-                  TigerSwap finds the lowest price for your trade across all exchanges and aggregators, 
-                  such as Uniswap and 1inch - and protects you from MEV, unlike the others.
-                </p>
-              </div>
+             {/* Hero Section */}
+       <section className="relative pt-20 pb-16 lg:pb-32 overflow-hidden">
+         <div className="container mx-auto px-6">
+           <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
+             {/* Left Content */}
+             <div className="flex-1 text-center lg:text-left lg:ml-16 lg:mt-16 animate-bounce-in-down">
+               <div className="mb-6 lg:mb-8">
+                 <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-500/30 rounded-full px-3 py-1 lg:px-4 lg:py-2 mb-4 lg:mb-6">
+                   <Star className="w-3 h-3 lg:w-4 lg:h-4 text-yellow-400" />
+                   
+                   <span className="text-xs lg:text-sm text-gray-300 font-crypto">Trusted by 10M+ users worldwide</span>
+                 </div>
+                 
+                 <h1 className="text-4xl lg:text-5xl xl:text-7xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-4 lg:mb-6 leading-tight font-crypto">
+                   The Future of
+                   <span className="block bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent">
+                     Crypto Trading
+                   </span>
+                 </h1>
+                 
+                 <p className="text-base lg:text-xl text-gray-400 mb-6 lg:mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-crypto">
+                   TigerSwap finds the lowest price for your trade across all exchanges and aggregators.
+                 </p>
+               </div>
 
               {/* Features */}
               
@@ -199,66 +198,66 @@ const Home = () => {
               </div>
             </div>
 
-            {/* Right Content - Tiger Image */}
-            <div className="flex-1 relative flex justify-center lg:mt-16 animate-bounce-in-right">
-              <div className="relative">
-                <div className="relative overflow-hidden">
-                  <img 
-                    src={tigerimage} 
-                    alt="Tiger" 
-                    className="w-full max-w-lg lg:max-w-xl object-contain transform scale-110 sm:scale-100"
-                  />
-                  {/* Fade overlay - more visible with stronger gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-transparent via-30% to-[#151924] to-100% pointer-events-none"></div>
-                  {/* Additional fade layer for better visibility */}
-                  <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-[#151924] to-transparent pointer-events-none"></div>
-                </div>
-              </div>
+                         {/* Right Content - Tiger Image */}
+             <div className="flex-1 relative flex justify-center lg:mt-16 animate-bounce-in-right">
+               <div className="relative">
+                 <div className="relative overflow-hidden">
+                   <img 
+                     src={tigerimage} 
+                     alt="Tiger" 
+                     className="w-full max-w-xs sm:max-w-sm lg:max-w-lg xl:max-w-xl object-contain transform scale-100"
+                   />
+                   {/* Fade overlay - more visible with stronger gradient */}
+                   <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-transparent via-30% to-[#151924] to-100% pointer-events-none"></div>
+                   {/* Additional fade layer for better visibility */}
+                   <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-32 bg-gradient-to-t from-[#151924] to-transparent pointer-events-none"></div>
+                 </div>
+               </div>
               
               {/* Floating Elements */}
               <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-xl"></div>
               <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-xl"></div>
               
-              {/* Floating Cryptocurrency Coins */}
-              {/* Bitcoin - Top Left */}
-              <div className="absolute -top-8 -left-8 w-12 h-12 flex items-center justify-center shadow-lg animate-float">
-                <img src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" alt="BTC" className="w-10 h-10" />
-              </div>
-              
-              {/* Ethereum - Top Right */}
-              <div className="absolute -top-12 -right-6 w-12 h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.5s'}}>
-                <img src="https://assets.coingecko.com/coins/images/279/large/ethereum.png" alt="ETH" className="w-10 h-10" />
-              </div>
-              
-              {/* BNB - Bottom Left */}
-              <div className="absolute -bottom-8 -left-12 w-12 h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '1s'}}>
-                <img src="https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png" alt="BNB" className="w-10 h-10" />
-              </div>
-              
-              {/* Solana - Bottom Right */}
-              <div className="absolute -bottom-10 -right-8 w-12 h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '1.5s'}}>
-                <img src="https://assets.coingecko.com/coins/images/4128/large/solana.png" alt="SOL" className="w-10 h-10" />
-              </div>
-              
-              {/* XRP - Middle Left */}
-              <div className="absolute top-1/2 -left-16 w-12 h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.8s'}}>
-                <img src="https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png" alt="XRP" className="w-10 h-10" />
-              </div>
-              
-              {/* Avalanche - Middle Right */}
-              <div className="absolute top-1/3 -right-16 w-12 h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '1.2s'}}>
-                <img src="https://assets.coingecko.com/coins/images/12559/large/Avalanche_Circle_RedWhite_Trans.png" alt="AVAX" className="w-10 h-10" />
-              </div>
-              
-              {/* Polygon - Top Center */}
-              <div className="absolute -top-16 left-1/2 transform -translate-x-1/2 w-12 h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.3s'}}>
-                <img src="https://assets.coingecko.com/coins/images/4713/large/matic-token-icon.png" alt="MATIC" className="w-10 h-10" />
-              </div>
-              
-              {/* Uniswap - Bottom Center */}
-              <div className="absolute -bottom-16 left-1/2 transform -translate-x-1/2 w-12 h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.7s'}}>
-                <img src="https://assets.coingecko.com/coins/images/12504/large/uniswap-uni.png" alt="UNI" className="w-10 h-10" />
-              </div>
+                             {/* Floating Cryptocurrency Coins */}
+               {/* Bitcoin - Top Left */}
+               <div className="absolute -top-4 -left-4 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float">
+                 <img src="https://assets.coingecko.com/coins/images/1/large/bitcoin.png" alt="BTC" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
+               
+               {/* Ethereum - Top Right */}
+               <div className="absolute -top-6 -right-4 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.5s'}}>
+                 <img src="https://assets.coingecko.com/coins/images/279/large/ethereum.png" alt="ETH" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
+               
+               {/* BNB - Bottom Left */}
+               <div className="absolute -bottom-4 -left-6 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '1s'}}>
+                 <img src="https://assets.coingecko.com/coins/images/825/large/bnb-icon2_2x.png" alt="BNB" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
+               
+               {/* Solana - Bottom Right */}
+               <div className="absolute -bottom-6 -right-4 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '1.5s'}}>
+                 <img src="https://assets.coingecko.com/coins/images/4128/large/solana.png" alt="SOL" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
+               
+               {/* XRP - Middle Left */}
+               <div className="absolute top-1/2 -left-8 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.8s'}}>
+                 <img src="https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png" alt="XRP" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
+               
+               {/* Avalanche - Middle Right */}
+               <div className="absolute top-1/3 -right-8 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '1.2s'}}>
+                 <img src="https://assets.coingecko.com/coins/images/12559/large/Avalanche_Circle_RedWhite_Trans.png" alt="AVAX" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
+               
+               {/* Polygon - Top Center */}
+               <div className="absolute -top-8 left-1/2 transform -translate-x-1/2 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.3s'}}>
+                 <img src="https://assets.coingecko.com/coins/images/4713/large/matic-token-icon.png" alt="MATIC" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
+               
+               {/* Uniswap - Bottom Center */}
+               <div className="absolute -bottom-8 left-1/2 transform -translate-x-1/2 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.7s'}}>
+                 <img src="https://assets.coingecko.com/coins/images/12504/large/uniswap-uni.png" alt="UNI" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+               </div>
             </div>
           </div>
         </div>
