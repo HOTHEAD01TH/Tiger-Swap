@@ -247,7 +247,7 @@ const Home = () => {
                
                {/* XRP - Middle Left */}
                <div className="absolute top-1/2 -left-8 w-8 h-8 sm:w-10 sm:h-10 lg:w-12 lg:h-12 flex items-center justify-center shadow-lg animate-float" style={{animationDelay: '0.8s'}}>
-                 <img src="https://assets.coingecko.com/coins/images/44/large/xrp-symbol-white-128.png" alt="XRP" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
+                 <img src="https://assets.coingecko.com/coins/images/1094/standard/tron-logo.png" alt="XRP" className="w-6 h-6 sm:w-8 sm:h-8 lg:w-10 lg:h-10" />
                </div>
                
                {/* Avalanche - Middle Right */}

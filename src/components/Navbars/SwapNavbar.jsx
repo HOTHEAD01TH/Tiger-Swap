@@ -60,7 +60,7 @@ const SwapNavbar = () => {
 
             {
               !primaryWallet ?
-              <button onClick={() => { setShowAuthFlow(true) }}  className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
+              <button onClick={() => { setShowAuthFlow(true) }}  className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
               <div className="w-2 h-2 bg-white rounded-full"></div>
               Connect Wallet
             </button>
@@ -68,7 +68,7 @@ const SwapNavbar = () => {
                 <button onClick={async () => {
                   handleLogOut()
 
-                }} className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
+                }} className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
                 <div className="w-2 h-2 bg-white rounded-full"></div>
                 Disconnect Wallet
               </button>
