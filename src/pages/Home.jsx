@@ -14,6 +14,7 @@ import LaunchButton from "../components/Buttons/LaunchButton";
 import TVWidget from "../components/TVwidget"
 import HeroCard from "../components/hero-card";
 import CoolButton from "../components/cool-button";
+import tigerimage from "../assets/tiger.png";
 
 import { useSwapContext } from "../context/SwapContext";
 
@@ -162,16 +163,16 @@ const Home = () => {
         <div className="container mx-auto px-6">
           <div className="flex flex-col lg:flex-row items-center gap-16">
             {/* Left Content */}
-            <div className="flex-1 text-center lg:text-left lg:ml-8 lg:mt-8">
+            <div className="flex-1 text-center lg:text-left lg:ml-16 lg:mt-16">
               <div className="mb-8">
-                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30 rounded-full px-4 py-2 mb-6">
+                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-500/30 rounded-full px-4 py-2 mb-6">
                   <Star className="w-4 h-4 text-yellow-400" />
                   <span className="text-sm text-gray-300 font-crypto">Trusted by 10M+ users worldwide</span>
                 </div>
                 
                 <h1 className="text-5xl lg:text-7xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-6 leading-tight font-crypto">
                   The Future of
-                  <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  <span className="block bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent">
                     Crypto Trading
                   </span>
                 </h1>
@@ -183,76 +184,57 @@ const Home = () => {
               </div>
 
               {/* Features */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
-                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50">
-                  <div className="p-2 bg-blue-500/20 rounded-lg">
-                    <Zap className="w-5 h-5 text-blue-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white font-crypto">Lightning Fast</h3>
-                    <p className="text-sm text-gray-400 font-crypto">Instant trades</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50">
-                  <div className="p-2 bg-green-500/20 rounded-lg">
-                    <Shield className="w-5 h-5 text-green-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white font-crypto">Secure</h3>
-                    <p className="text-sm text-gray-400 font-crypto">MEV protection</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50">
-                  <div className="p-2 bg-purple-500/20 rounded-lg">
-                    <TrendingUp className="w-5 h-5 text-purple-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-white font-crypto">Best Prices</h3>
-                    <p className="text-sm text-gray-400 font-crypto">Aggregated rates</p>
-                  </div>
-                </div>
-              </div>
+              
+                 
+                 
+                   
+ 
 
               {/* CTA Buttons */}
               <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <CoolButton />
+                <div className="w-full sm:w-auto flex justify-center">
+                  <CoolButton />
+                </div>
                 
                 <Button
                   variant="outlined"
                   sx={{
-                    height: 56,
+                    height: 65,
                     px: 8,
                     border: '2px solid rgba(255, 255, 255, 0.2)',
-                    borderRadius: '16px',
+                    borderRadius: '10px',
                     fontSize: '18px',
                     fontWeight: '600',
                     textTransform: 'none',
+                    width: 230,
                     color: 'white',
                     '&:hover': {
-                      border: '2px solid rgba(255, 255, 255, 0.4)',
-                      background: 'rgba(255, 255, 255, 0.05)',
+                      border: '2px solid rgba(255, 193, 7, 0.4)',
+                      background: 'rgba(255, 193, 7, 0.05)',
                       transform: 'translateY(-2px)',
                     }
                   }}
                   onClick={() => navigate('/market')}
                 >
-                  <span className="font-crypto">View Markets</span>
+                  <span className="font-crypto ">Markets</span>
                   <ArrowRight className="ml-2 w-5 h-5" />
                 </Button>
               </div>
             </div>
 
-            {/* Right Content - Hero Card */}
-            <div className="flex-1 relative flex justify-center">
-              <div className="transform scale-125">
-                <HeroCard />
+            {/* Right Content - Tiger Image */}
+            <div className="flex-1 relative flex justify-center lg:mt-16">
+              <div className="relative">
+                <img 
+                  src={tigerimage} 
+                  alt="Tiger" 
+                  className="w-full max-w-lg lg:max-w-xl object-contain transform scale-110 sm:scale-100"
+                />
               </div>
               
               {/* Floating Elements */}
-              <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-xl"></div>
-              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-pink-500/20 to-orange-500/20 rounded-full blur-xl"></div>
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-xl"></div>
+              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-full blur-xl"></div>
             </div>
           </div>
         </div>
@@ -355,21 +337,19 @@ const Home = () => {
         </div>
       </section>
 
-      {/* Section3 */}
-      <div className="px-6">
-        <Section3 />
-      </div>
 
-      {/* New Features Section */}
-      <section className="py-20 bg-gradient-to-br from-[#151924] to-[#1a1f2e]">
-        <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6 font-crypto">
-              Why Choose
-              <span className="block bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-                TigerSwap?
-              </span>
-            </h2>
+
+
+ {/* New Features Section */}
+                 <section className="py-20 bg-gradient-to-br from-[#151924] to-[#1a1f2e]">
+                  <div className="container mx-auto px-6">
+                    <div className="text-center mb-16">
+                      <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6 font-crypto">
+                        Why Choose
+                        <span className="block bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
+                          TigerSwap?
+                        </span>
+                      </h2>
             <p className="text-xl text-gray-400 max-w-3xl mx-auto font-crypto">
               Experience the next generation of decentralized trading with cutting-edge features designed for modern traders.
             </p>
@@ -438,8 +418,21 @@ const Home = () => {
           </div>
         </div>
       </section>
+      {/* Section3 */}
+      <div className="px-6">
+        <Section3 />
+      </div>
 
-      <Footer />
+     
+<section>
+  <br></br>
+  <br></br>
+
+  <br></br>
+
+<Footer />
+</section>
+     
       
       {/* Cookie Banner */}
       {isVisible && (
@@ -470,7 +463,7 @@ const Home = () => {
               <div className="flex space-x-3">
                 <button
                   onClick={() => setIsVisible(false)}
-                  className="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 text-sm font-medium font-crypto"
+                  className="px-6 py-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-500/30 text-white rounded-lg hover:from-yellow-600/20 hover: to-orange-600/20 transition-all duration-300 text-sm font-medium font-crypto"
                 >
                   I agree
                 </button>

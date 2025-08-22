@@ -42,34 +42,34 @@ const SwapNavbar = () => {
 
   return (
     <>
-      <div className={`w-full  ${isDark ? "bg-[#1A2333] text-white" : "bg-white"} `}>
+      <div className={`w-full ${isDark ? "bg-[#1A2333] text-white" : "bg-white"}`}>
         <nav className="">
           <div className="flex justify-between items-center px-1 h-16">
-            <div className="flex items-center">
-              <span onClick={() => navigate("/")} className="cursor-pointer text-yellow-400 font-bold ">
-                <img className='h-[50px] object-contain' src="/nabvar_logo.gif" alt="" /></span>
+          <div className="flex items-center gap-3">
+              <img 
+                className="h-10 w-auto" 
+                src="/src/assets/images/loader-logo1.png" 
+                alt="TigerSwap Logo" 
+              />
+              <span className="text-2xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent font-crypto">
+                TigerSwap
+              </span>
             </div>
 
             {
               !primaryWallet ?
-                <button onClick={() => { setShowAuthFlow(true) }} className=" h-fit bg-[#CCFF00] font-ibm text-[#222222] px-3 py-1 rounded-xl text-[16px] ">
-                  <img
-                    src="/connect.png"
-                    alt="Connect Wallet"
-                    className="w-28 "
-                  />
-                </button>
+              <button onClick={() => { setShowAuthFlow(true) }}  className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
+              <div className="w-2 h-2 bg-white rounded-full"></div>
+              Connect Wallet
+            </button>
                 :
                 <button onClick={async () => {
                   handleLogOut()
 
-                }} className="bg-[#CCFF00] font-englebert text-[#222222] h-fit px-3 py-1 rounded-xl text-[16px] ">
-                  <img
-                    src="/disconnect.png"
-                    alt="Connect Wallet"
-                    className="w-28 "
-                  />
-                </button>
+                }} className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+                Disconnect Wallet
+              </button>
             }
 
           </div>

@@ -186,10 +186,10 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               <img 
                 className="h-10 w-auto" 
-                src="/src/assets/images/logo-small.svg" 
+                src="/src/assets/images/loader-logo1.png" 
                 alt="TigerSwap Logo" 
               />
-              <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent font-crypto">
+              <span className="text-2xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent font-crypto">
                 TigerSwap
               </span>
             </div>
@@ -251,7 +251,7 @@ const Navbar = () => {
           {/* Right Side Actions */}
           <div className="flex items-center gap-4">
             {/* Connect Wallet Button */}
-            <button className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
+                         <button className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
               <div className="w-2 h-2 bg-white rounded-full"></div>
               Connect Wallet
             </button>
@@ -287,13 +287,13 @@ const Navbar = () => {
                   src="/src/assets/images/logo-small.svg" 
                   alt="TigerSwap Logo" 
                 />
-                <span className="text-xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                  TigerSwap
-                </span>
+                                 <span className="text-xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent">
+                   TigerSwap
+                 </span>
               </div>
 
               {/* Connect Wallet Button for Mobile */}
-              <button className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg">
+                             <button className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg">
                 <div className="w-2 h-2 bg-white rounded-full"></div>
                 Connect Wallet
               </button>

@@ -44,94 +44,96 @@ const Button = ({ children = "Trade Now", onClick, ...props }) => {
 
 const StyledWrapper = styled.div`
   button {
-    background: linear-gradient(30deg, #000 35%, #ea8b19 73%);
+    background: linear-gradient(30deg, #000 35%, #f09330 73%);
     position: relative;
     padding: 17px 45px;
     font-size: 20px;
     font-weight: 500;
     color: white;
-    border: 3px solid #ea8b19;
-    border-radius: 8px;
+    border: 3px solid #f09330;
+    border-radius: 10px;
     transition: all .3s ease-in-out;
     font-family: 'Rajdhani', 'Orbitron', sans-serif;
+    width: 230px;
+    height: 65px;
   }
 
   .star-1 {
     position: absolute;
-    fill: #ea8b19;
+    fill: #f09330;
     top: 20%;
     left: 20%;
     width: 25px;
     height: auto;
-    filter: drop-shadow(0 0 0 #ea8b19);
+    filter: drop-shadow(0 0 0 #f09330);
     z-index: -5;
     transition: all 1s cubic-bezier(0.05, 0.83, 0.43, 0.96);
   }
 
   .star-2 {
     position: absolute;
-    fill: #ea8b19;
+    fill: #f09330;
     top: 45%;
     left: 45%;
     width: 15px;
     height: auto;
-    filter: drop-shadow(0 0 0 #ea8b19);
+    filter: drop-shadow(0 0 0 #f09330);
     z-index: -5;
     transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
   }
 
   .star-3 {
     position: absolute;
-    fill: #ea8b19;
+    fill: #f09330;
     top: 40%;
     left: 40%;
     width: 5px;
     height: auto;
-    filter: drop-shadow(0 0 0 #ea8b19);
+    filter: drop-shadow(0 0 0 #f09330);
     z-index: -5;
     transition: all 1s cubic-bezier(0, 0.4, 0, 1.01);
   }
 
   .star-4 {
     position: absolute;
-    fill: #ea8b19;
+    fill: #f09330;
     top: 20%;
     left: 40%;
     width: 8px;
     height: auto;
-    filter: drop-shadow(0 0 0 #ea8b19);
+    filter: drop-shadow(0 0 0 #f09330);
     z-index: -5;
     transition: all .8s cubic-bezier(0, 0.4, 0, 1.01);
   }
 
   .star-5 {
     position: absolute;
-    fill: #ea8b19;
+    fill: #f09330;
     top: 25%;
     left: 45%;
     width: 15px;
     height: auto;
-    filter: drop-shadow(0 0 0 #ea8b19);
+    filter: drop-shadow(0 0 0 #f09330);
     z-index: -5;
     transition: all .6s cubic-bezier(0, 0.4, 0, 1.01);
   }
 
   .star-6 {
     position: absolute;
-    fill: #ea8b19;
+    fill: #f09330;
     top: 5%;
     left: 50%;
     width: 5px;
     height: auto;
-    filter: drop-shadow(0 0 0 #ea8b19);
+    filter: drop-shadow(0 0 0 #f09330);
     z-index: -5;
     transition: all .8s ease;
   }
 
   button:hover {
     background: #000;
-    color: #ea8b19;
-    box-shadow: 0 0 50px #ea8b19;
+    color: #f09330;
+    box-shadow: 0 0 50px #f09330;
   }
 
   button:hover .star-1 {
@@ -140,7 +142,7 @@ const StyledWrapper = styled.div`
     left: -60%;
     width: 30px;
     height: auto;
-    filter: drop-shadow(0 0 10px #ea8b19);
+    filter: drop-shadow(0 0 10px #f09330);
     z-index: 2;
   }
 
@@ -150,7 +152,7 @@ const StyledWrapper = styled.div`
     left: 0%;
     width: 20px;
     height: auto;
-    filter: drop-shadow(0 0 10px #ea8b19);
+    filter: drop-shadow(0 0 10px #f09330);
     z-index: 2;
   }
 
@@ -160,7 +162,7 @@ const StyledWrapper = styled.div`
     left: 15%;
     width: 11px;
     height: auto;
-    filter: drop-shadow(0 0 10px #ea8b19);
+    filter: drop-shadow(0 0 10px #f09330);
     z-index: 2;
   }
 
@@ -170,7 +172,7 @@ const StyledWrapper = styled.div`
     left: 85%;
     width: 15px;
     height: auto;
-    filter: drop-shadow(0 0 10px #ea8b19);
+    filter: drop-shadow(0 0 10px #f09330);
     z-index: 2;
   }
 
@@ -180,7 +182,7 @@ const StyledWrapper = styled.div`
     left: 140%;
     width: 25px;
     height: auto;
-    filter: drop-shadow(0 0 10px #ea8b19);
+    filter: drop-shadow(0 0 10px #f09330);
     z-index: 2;
   }
 
@@ -190,16 +192,16 @@ const StyledWrapper = styled.div`
     left: 60%;
     width: 15px;
     height: auto;
-    filter: drop-shadow(0 0 10px #ea8b19);
+    filter: drop-shadow(0 0 10px #f09330);
     z-index: 2;
   }
 
   .fil0 {
-    fill: #ea8b19;
+    fill: #f09330;
   }
 
   .box {
-    width: 120px;
+    width: 100%;
     height: 45px;
     float: left;
     transition: .5s linear;
@@ -210,6 +212,7 @@ const StyledWrapper = styled.div`
     background: transparent;
     text-transform: uppercase;
     font-weight: 900;
+    text-align: center;
   }
 
   .box:hover {
@@ -227,7 +230,7 @@ const StyledWrapper = styled.div`
   }
 
   .box:hover:after {
-    border-color: #ea8b19;
+    border-color: #f09330;
     height: 100%;
     transform: translateX(0);
     transition: .3s transform linear, .3s height linear .5s;

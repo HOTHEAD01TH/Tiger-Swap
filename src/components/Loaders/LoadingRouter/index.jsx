@@ -1,6 +1,6 @@
 import { Box, Container, Stack, keyframes } from "@mui/material";
 import React from "react";
-import LoadingLogo from "../../../assets/images/loading-logo.gif";
+import LoadingLogo from "../../../assets/images/loader-logo1.png";
 
 const animate = keyframes`
   0% {

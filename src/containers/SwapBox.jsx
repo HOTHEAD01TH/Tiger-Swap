@@ -91,11 +91,12 @@ const SwapBox = () => {
             pt: 1,
             pb: 2,
             px: 2,
-            boxShadow: isDark ? "0px 0px 7px #E2E9F6" : "0px 0px 7px #333333",
+            boxShadow: isDark ? "0px 0px 7px rgba(255, 193, 7, 0.3)" : "0px 0px 7px #333333",
             display: "flex",
             flexDirection: "column",
-            bgcolor: isDark ? "" : "#f0f0f0",
+            bgcolor: isDark ? "rgba(26, 35, 51, 0.95)" : "#f0f0f0",
             color: isDark ? "" : "black",
+            border: isDark ? "1px solid rgba(255, 193, 7, 0.2)" : "1px solid #e0e0e0",
           }}
         >
           {/* Tabs */}
@@ -110,7 +111,13 @@ const SwapBox = () => {
               indicatorColor="transparent"
               sx={(theme) => ({
                 "& .Mui-selected": {
-                  color: `${isDark ? theme.palette.text.primary + "!important" : "black"}`,
+                  color: `${isDark ? "#ffc107" + "!important" : "black"}`,
+                },
+                "& .MuiTab-root": {
+                  color: isDark ? "rgba(255, 255, 255, 0.7)" : "rgba(0, 0, 0, 0.7)",
+                  "&:hover": {
+                    color: isDark ? "#ffc107" : "black",
+                  },
                 },
               })}
             >
@@ -122,8 +129,14 @@ const SwapBox = () => {
             <Stack direction="row" spacing={1} alignItems="center">
               <IconButton size="small" onClick={() => {
                 setQuantity(0.0)
+              }}
+              sx={{
+                color: isDark ? "#ffc107" : "#333",
+                "&:hover": {
+                  backgroundColor: isDark ? "rgba(255, 193, 7, 0.1)" : "rgba(0, 0, 0, 0.1)",
+                },
               }}>
-                <RefreshIcon className={`${isDark || "text-black"}`} fontSize="small" />
+                <RefreshIcon fontSize="small" />
               </IconButton>
 
               {/* <IconButton size="small">
@@ -132,8 +145,14 @@ const SwapBox = () => {
 
               <IconButton size="small" onClick={() => {
                 setShowSlippage(true);
+              }}
+              sx={{
+                color: isDark ? "#ffc107" : "#333",
+                "&:hover": {
+                  backgroundColor: isDark ? "rgba(255, 193, 7, 0.1)" : "rgba(0, 0, 0, 0.1)",
+                },
               }}>
-                <DragHandleIcon className={`${isDark || "text-black"}`} fontSize="small" />
+                <DragHandleIcon fontSize="small" />
               </IconButton>
             </Stack>
           </Stack>
@@ -145,22 +164,24 @@ const SwapBox = () => {
             <IconButton
               onClick={switchTokens}
               sx={{
-                border: "1px solid",
-                borderColor: "#777777",
-                height: 25,
-                width: 25,
+                border: "2px solid",
+                borderColor: isDark ? "#ffc107" : "#333",
+                height: 30,
+                width: 30,
                 mt: "-10px!important",
                 mb: "-20px!important",
-                bgcolor: isDark || "#aaaaaa",
+                bgcolor: isDark ? "rgba(255, 193, 7, 0.1)" : "#f5f5f5",
                 ":hover": {
-                  bgcolor: isDark || '#888888',
+                  bgcolor: isDark ? "rgba(255, 193, 7, 0.2)" : "#e0e0e0",
+                  transform: "scale(1.1)",
                 },
+                transition: "all 0.2s ease-in-out",
                 boxShadow:
-                  "0 0 4px rgba(71, 73, 79, .1), 0 1px 2px rgba(71, 73, 79, .25)",
+                  "0 0 8px rgba(255, 193, 7, 0.3), 0 2px 4px rgba(0, 0, 0, 0.1)",
               }}
             >
               <FlipCameraAndroidIcon
-                sx={{ fontSize: 16, color: isDark ? "#ffffff" : "#000000" }}
+                sx={{ fontSize: 18, color: isDark ? "#ffc107" : "#333" }}
               />
             </IconButton>
 
@@ -174,31 +195,38 @@ const SwapBox = () => {
               flexWrap="wrap"
               spacing={1}
               sx={{
-                bgcolor: "primary.grey1",
+                bgcolor: isDark ? "rgba(255, 193, 7, 0.05)" : "rgba(0, 0, 0, 0.05)",
                 borderRadius: 3,
                 py: 1.5,
                 px: 1,
                 width: "100%",
+                border: isDark ? "1px solid rgba(255, 193, 7, 0.1)" : "1px solid rgba(0, 0, 0, 0.1)",
               }}
             >
               <Typography
                 variant="caption"
-                color="text.secondary"
-                sx={{ display: "flex", alignItems: "center" }}
+                sx={{ 
+                  display: "flex", 
+                  alignItems: "center",
+                  color: isDark ? "rgba(255, 255, 255, 0.8)" : "rgba(0, 0, 0, 0.8)"
+                }}
               >
-                <InfoOutlinedIcon sx={{ fontSize: 15, mr: 0.5, color: isDark || "black" }} />
-                <Box component="span" sx={{ color: isDark ? "text.primary" : "black", mr: 0.4 }}>
+                <InfoOutlinedIcon sx={{ fontSize: 15, mr: 0.5, color: isDark ? "#ffc107" : "#333" }} />
+                <Box component="span" sx={{ color: isDark ? "#ffffff" : "#000000", mr: 0.4 }}>
                   {quantity} {fromToken?.name} = {(Number(fromToken.price)*Number(quantity)/Number(toToken.price)).toFixed(5)} {toToken?.name}
                 </Box>
               </Typography>
 
               <Typography
                 variant="caption"
-                color="text.secondary"
-                sx={{ display: "flex", alignItems: "center", color: isDark || "black" }}
+                sx={{ 
+                  display: "flex", 
+                  alignItems: "center", 
+                  color: isDark ? "rgba(255, 255, 255, 0.8)" : "rgba(0, 0, 0, 0.8)" 
+                }}
               >
                 <LocalGasStationOutlinedIcon
-                  sx={{ fontSize: 18, mr: 0.5, color: isDark ? "primary.main" : "black" }}
+                  sx={{ fontSize: 18, mr: 0.5, color: isDark ? "#ffc107" : "#333" }}
                 />
                 No fee Ξ
               </Typography>
@@ -207,15 +235,27 @@ const SwapBox = () => {
 
           <SwapButton
             wallet
-            sx={{ borderRadius: 2, height: 48, fontWeight: 500 }}
+            sx={{ 
+              borderRadius: 2, 
+              height: 48, 
+              fontWeight: 500,
+              background: isDark ? "linear-gradient(45deg, #ffc107, #ff8f00)" : "linear-gradient(45deg, #333, #666)",
+              color: isDark ? "#000" : "#fff",
+              "&:hover": {
+                background: isDark ? "linear-gradient(45deg, #ff8f00, #ff6f00)" : "linear-gradient(45deg, #222, #555)",
+                transform: "translateY(-1px)",
+                boxShadow: "0 4px 12px rgba(255, 193, 7, 0.3)",
+              },
+              transition: "all 0.2s ease-in-out",
+            }}
           />
 
-          <div className={`rounded-xl p-3 mt-10 text-[15px] ${isDark ? `border-[2px] border-[#222222]` : `border-[2px] border-[#999999]`}`}>
+          <div className={`rounded-xl p-3 mt-10 text-[15px] ${isDark ? `border-[2px] border-[#ffc107] bg-[#1a2333]/80` : `border-[2px] border-[#333] bg-[#f5f5f5]`}`}>
             <div className="flex justify-between">
               <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"}`}>Route</p>
               <div className="flex">
                 <img src="/bsc.png" className="w-7 my-auto" />&nbsp;
-                <p className="my-auto bg-[#ffff00] bg-opacity-20 p-[1px] px-[3px] rounded-lg">Accurate</p>
+                <p className="my-auto bg-gradient-to-r from-yellow-500 to-orange-500 text-black p-[1px] px-[3px] rounded-lg font-medium">Accurate</p>
                 <div className="relative w-16 flex ml-2" ref={dropdownRef}>
                   <button
                     onClick={() => setIsOpen(!isOpen)}
@@ -226,7 +266,7 @@ const SwapBox = () => {
                   </button>
 
                   {isOpen && (
-                    <div className={`absolute w-full mt-1 ${isDark ? "bg-[#454545]" : "bg-white"} border border-gray-300 rounded-md shadow-lg z-10`}>
+                    <div className={`absolute w-full mt-1 ${isDark ? "bg-[#1a2333] border-[#ffc107]" : "bg-white border-[#333]"} border rounded-md shadow-lg z-10`}>
                       <ul className="py-1">
                         {timeOptions.map((time) => (
                           <li
@@ -235,7 +275,7 @@ const SwapBox = () => {
                               setSelected(time);
                               setIsOpen(false);
                             }}
-                            className={`py-2 ${isDark ? "hover:bg-[#333333] text-gray-300 hover:text-white" : "hover:bg-[#999999] text-gray-700 hover:text-white"}  text-center cursor-pointer `}
+                            className={`py-2 ${isDark ? "hover:bg-[#ffc107]/10 text-gray-300 hover:text-[#ffc107]" : "hover:bg-[#333]/10 text-gray-700 hover:text-[#333]"}  text-center cursor-pointer transition-colors`}
                           >
                             {time}
                           </li>
@@ -246,7 +286,7 @@ const SwapBox = () => {
                 </div>
               </div>
             </div>
-            <hr className={`my-3 ${isDark ? `border-[1px] border-[#222222]` : `border-[1px] border-[#999999]`}`} />
+            <hr className={`my-3 ${isDark ? `border-[1px] border-[#ffc107]/30` : `border-[1px] border-[#333]/30`}`} />
             <div className="flex justify-between my-3">
               <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} text-[13px]`}>Minimum Received</p>
               <div className="flex">
@@ -268,7 +308,7 @@ const SwapBox = () => {
               </div>
             </div>
             <div className="flex justify-between my-3">
-              <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222] border-[#222222]"} border-b-[1px] border-dotted text-[13px]`}>Trading Fee</p>
+              <p className={`${isDark ? "text-[#aaaaaa]" : "text-[#222222]"} border-b-[1px] border-dotted text-[13px]`}>Trading Fee</p>
               <div className="flex">
                 <p>FREE</p>
               </div>
@@ -285,11 +325,12 @@ const SwapBox = () => {
             pt: 1,
             pb: 2,
             px: 2,
-            boxShadow: isDark ? "0px 0px 7px #E2E9F6" : "0px 0px 7px #333333",
+            boxShadow: isDark ? "0px 0px 7px rgba(255, 193, 7, 0.3)" : "0px 0px 7px #333333",
             display: "flex",
             flexDirection: "column",
-            bgcolor: isDark ? "" : "#f0f0f0",
+            bgcolor: isDark ? "rgba(26, 35, 51, 0.95)" : "#f0f0f0",
             color: isDark ? "" : "black",
+            border: isDark ? "1px solid rgba(255, 193, 7, 0.2)" : "1px solid #e0e0e0",
           }}
         >
           {/* Tabs */}
@@ -303,8 +344,14 @@ const SwapBox = () => {
             <Stack direction="row" spacing={1} className="w-full" alignItems="center">
               <IconButton size="small" onClick={() => {
                 setShowSlippage(false);
-              }} >
-                <ArrowLeft className={isDark || "text-black"} fontSize="small" />
+              }}
+              sx={{
+                color: isDark ? "#ffc107" : "#333",
+                "&:hover": {
+                  backgroundColor: isDark ? "rgba(255, 193, 7, 0.1)" : "rgba(0, 0, 0, 0.1)",
+                },
+              }}>
+                <ArrowLeft fontSize="small" />
               </IconButton>
               <p className="flex w-full text-center justify-center">Swap settings</p>
             </Stack>
@@ -313,15 +360,21 @@ const SwapBox = () => {
           {/* Content */}
           <div className="flex justify-between text-[15px]">
             <div className="flex my-auto">
-              <IconButton size="small" >
-                <Menu fontSize="small" className={isDark || "text-black"} />
+              <IconButton size="small"
+              sx={{
+                color: isDark ? "#ffc107" : "#333",
+                "&:hover": {
+                  backgroundColor: isDark ? "rgba(255, 193, 7, 0.1)" : "rgba(0, 0, 0, 0.1)",
+                },
+              }}>
+                <Menu fontSize="small" />
               </IconButton>
               <p className="my-auto">Slippage tolerance</p>
             </div>
             <div className="flex my-auto">Auto</div>
           </div>
 
-          <div className={`flex rounded-lg my-3 ${isDark ? "bg-[#333333]" : "bg-[#aaaaaa]"} p-1 max-w-md`}>
+          <div className={`flex rounded-lg my-3 ${isDark ? "bg-[#1a2333] border border-[#ffc107]/20" : "bg-[#f5f5f5] border border-[#333]/20"} p-1 max-w-md`}>
             {options.map((option) => (
               <button
                 key={option.value}
@@ -329,8 +382,8 @@ const SwapBox = () => {
                 className={`
             flex-1 px-4 py-2 text-sm rounded-md transition-all duration-200
             ${selectedOption === option.value
-                    ? isDark ? 'bg-[#111111] text-white shadow-sm' : 'bg-[#777777] text-white shadow-sm'
-                    : isDark ? 'text-gray-300 hover:bg-[#222222]' : 'text-gray-800 hover:bg-[#666666]'
+                    ? isDark ? 'bg-gradient-to-r from-yellow-500 to-orange-500 text-black shadow-sm' : 'bg-gradient-to-r from-gray-600 to-gray-700 text-white shadow-sm'
+                    : isDark ? 'text-gray-300 hover:bg-[#ffc107]/10 hover:text-[#ffc107]' : 'text-gray-800 hover:bg-[#333]/10 hover:text-[#333]'
                   }
           `}
               >
@@ -341,18 +394,24 @@ const SwapBox = () => {
 
           <div className="flex justify-between my-5 text-[15px]">
             <div className="flex my-auto">
-              <IconButton size="small" >
-                <CircleOutlined className={isDark || "text-black"} fontSize="small" />
+              <IconButton size="small"
+              sx={{
+                color: isDark ? "#ffc107" : "#333",
+                "&:hover": {
+                  backgroundColor: isDark ? "rgba(255, 193, 7, 0.1)" : "rgba(0, 0, 0, 0.1)",
+                },
+              }}>
+                <CircleOutlined fontSize="small" />
               </IconButton>
               <p className="my-auto">Custom tokens</p>
             </div>
             <div className="flex my-auto">0</div>
           </div>
 
-          <div className="flex flex-col py-2 bg-[#555555] bg-opacity-40 justify-center rounded-lg">
+          <div className={`flex flex-col py-2 ${isDark ? "bg-gradient-to-r from-yellow-500/10 to-orange-500/10 border border-[#ffc107]/20" : "bg-gradient-to-r from-gray-500/10 to-gray-600/10 border border-[#333]/20"} justify-center rounded-lg`}>
             <img className="w-[70px] mx-auto my-3" src="/support/setting.png" />
             <p className="mx-auto text-[15px] my-1 text-[#eeeeee]">For extended settings</p>
-            <p className="mx-auto text-[15px] my-1 text-[#338aee]">Open advanced mode</p>
+            <p className="mx-auto text-[15px] my-1 text-[#ffc107]">Open advanced mode</p>
           </div>
 
         </Paper>
