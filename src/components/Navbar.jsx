@@ -5,6 +5,8 @@ import { ChevronDown, ChevronRight, Headphones, Globe, DollarSign, Bitcoin, BarC
 import { useNavigate } from "react-router-dom";;
 
 import { useSwapContext } from '../context/SwapContext';
+import logo from "../assets/loader-logo1.png";
+
 
 const Navbar = () => {
   const [isDarkMode, setIsDarkMode] = useState(true);
@@ -178,7 +180,7 @@ const Navbar = () => {
   };
 
   return (
-    <div className="z-50 fixed top-0 left-0 w-full bg-[#151924]/95 backdrop-blur-md border-b border-[#181c26]/50">
+    <div className="z-[9998] fixed top-0 left-0 w-full bg-[#151924]/95 backdrop-blur-md border-b border-[#181c26]/50">
       <nav className="relative">
         <div className="flex justify-between items-center px-6 h-20">
           {/* Logo */}
@@ -186,7 +188,7 @@ const Navbar = () => {
             <div className="flex items-center gap-3">
               <img 
                 className="h-10 w-auto" 
-                src="/src/assets/images/loader-logo1.png" 
+                src={logo}
                 alt="TigerSwap Logo" 
               />
               <span className="text-2xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent font-crypto">
@@ -250,11 +252,7 @@ const Navbar = () => {
 
           {/* Right Side Actions */}
           <div className="flex items-center gap-4">
-            {/* Connect Wallet Button */}
-                         <button className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-yellow-500 to-orange-500 text-white rounded-xl font-medium hover:from-yellow-600 hover:to-orange-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
-              <div className="w-2 h-2 bg-white rounded-full"></div>
-              Connect Wallet
-            </button>
+       
 
             {/* Mobile Menu Button */}
             <button 
@@ -269,13 +267,13 @@ const Navbar = () => {
 
       {/* Mobile Menu */}
       {isShowDropDown && (
-        <div className="fixed inset-0 w-full h-full flex items-start justify-center z-50">
+        <div className="fixed inset-0 w-full h-full flex items-start justify-center z-[9999]">
           <div className="bg-[#151924]/98 backdrop-blur-md w-full h-full rounded-lg shadow-2xl overflow-hidden border border-gray-800/50">
             <div className="py-8 px-6 space-y-6">
               {/* Close button */}
               <button
                 onClick={() => setIsShowDropDown(false)}
-                className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors"
+                className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors z-10"
               >
                 <X className="w-6 h-6" />
               </button>
@@ -284,12 +282,12 @@ const Navbar = () => {
               <div className="flex items-center gap-3 mb-8">
                 <img 
                   className="h-8 w-auto" 
-                  src="/src/assets/images/logo-small.svg" 
+                  src={logo}
                   alt="TigerSwap Logo" 
                 />
-                                 <span className="text-xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent">
-                   TigerSwap
-                 </span>
+                <span className="text-xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent font-crypto">
+                  TigerSwap
+                </span>
               </div>
 
               {/* Connect Wallet Button for Mobile */}

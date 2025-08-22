@@ -7,6 +7,8 @@ import {
   DynamicWidget
 } from "@dynamic-labs/sdk-react-core";;;
 import { useNavigate } from "react-router-dom";
+import logo from "../../assets/loader-logo1.png";
+
 
 import { useDynamicContext } from '@dynamic-labs/sdk-react-core';
 
@@ -45,10 +47,10 @@ const SwapNavbar = () => {
       <div className={`w-full ${isDark ? "bg-[#1A2333] text-white" : "bg-white"}`}>
         <nav className="">
           <div className="flex justify-between items-center px-1 h-16">
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 cursor-pointer" onClick={() => navigate('/')}>
               <img 
                 className="h-10 w-auto" 
-                src="/src/assets/images/loader-logo1.png" 
+                src={logo}
                 alt="TigerSwap Logo" 
               />
               <span className="text-2xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent font-crypto">

@@ -195,43 +195,21 @@ const Home = () => {
                 <div className="w-full sm:w-auto flex justify-center">
                   <CoolButton />
                 </div>
-                
-                <div className="w-full sm:w-auto flex justify-center sm:justify-end">
-                  <Button
-                    variant="outlined"
-                    sx={{
-                      height: 65,
-                      px: 8,
-                      border: '2px solid rgba(255, 255, 255, 0.2)',
-                      borderRadius: '10px',
-                      fontSize: '18px',
-                      fontWeight: '600',
-                      textTransform: 'none',
-                      width: 230,
-                      color: 'white',
-                      '&:hover': {
-                        border: '2px solid rgba(255, 193, 7, 0.4)',
-                        background: 'rgba(255, 193, 7, 0.05)',
-                        transform: 'translateY(-2px)',
-                      }
-                    }}
-                    onClick={() => navigate('/market')}
-                  >
-                    <span className="font-crypto ">Markets</span>
-                    <ArrowRight className="ml-2 w-5 h-5" />
-                  </Button>
-                </div>
               </div>
             </div>
 
             {/* Right Content - Tiger Image */}
             <div className="flex-1 relative flex justify-center lg:mt-16">
               <div className="relative">
-                <img 
-                  src={tigerimage} 
-                  alt="Tiger" 
-                  className="w-full max-w-lg lg:max-w-xl object-contain transform scale-110 sm:scale-100"
-                />
+                <div className="relative overflow-hidden">
+                  <img 
+                    src={tigerimage} 
+                    alt="Tiger" 
+                    className="w-full max-w-lg lg:max-w-xl object-contain transform scale-110 sm:scale-100"
+                  />
+                  {/* Fade overlay */}
+                  <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-transparent via-60% to-[#151924] to-100% pointer-events-none"></div>
+                </div>
               </div>
               
               {/* Floating Elements */}
