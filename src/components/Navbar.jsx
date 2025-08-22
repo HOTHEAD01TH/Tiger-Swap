@@ -1,6 +1,6 @@
 'use client'
 import { useState } from 'react';
-import { ChevronDown, ChevronRight, Headphones, Globe, DollarSign, Bitcoin, BarChart2, ArrowLeftRight, Coins, Users, Download, X } from 'lucide-react';
+import { ChevronDown, ChevronRight, Headphones, Globe, DollarSign, Bitcoin, BarChart2, ArrowLeftRight, Coins, Users, Download, X, Menu } from 'lucide-react';
 
 import { useNavigate } from "react-router-dom";;
 
@@ -23,7 +23,6 @@ const Navbar = () => {
       [title]: !prev[title]
     }));
   };
-
 
   const menuItems = [
     {
@@ -179,38 +178,47 @@ const Navbar = () => {
   };
 
   return (
-    <div className={`z-50 fixed top-0 left-0 w-full ${isDark ? 'bg-[#1A2333] text-whit' : 'bg-white text-gray-900'}`}>
-      <nav className="">
-        <div className="flex justify-between items-center px-1 h-16">
+    <div className="z-50 fixed top-0 left-0 w-full bg-[#151924]/95 backdrop-blur-md border-b border-[#181c26]/50">
+      <nav className="relative">
+        <div className="flex justify-between items-center px-6 h-20">
+          {/* Logo */}
           <div className="flex items-center">
-            <span className=" font-bold ">
-              <img className='h-[50px] object-contain' src="/nabvar_logo.gif" alt="" /></span>
+            <div className="flex items-center gap-3">
+              <img 
+                className="h-10 w-auto" 
+                src="/src/assets/images/logo-small.svg" 
+                alt="TigerSwap Logo" 
+              />
+              <span className="text-2xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent font-crypto">
+                TigerSwap
+              </span>
+            </div>
 
-            <div className="hidden lg:flex space-x-6 ml-8">
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex space-x-8 ml-12">
               {Object.entries(navItems).map(([key, config]) => (
                 <div key={key} className="relative group">
-                  <button className="flex items-center hover:text-yellow-400 transition-colors duration-200 py-2">
+                  <button className="flex items-center text-gray-300 hover:text-white transition-colors duration-200 py-2 font-medium font-crypto">
                     {key}
                     {config?.content && <ChevronDown className="ml-1 h-4 w-4" />}
                   </button>
 
                   {config?.content && (
                     <div className="absolute top-full left-0 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                      <div className={`${isDarkMode ? 'bg-[#1E2329]' : 'bg-white'} rounded-lg shadow-lg p-4 ${config.columns === 2 ? 'w-[700px]' : 'w-80'
-                        }`}>
+                      <div className="bg-[#181c26]/95 backdrop-blur-md rounded-2xl shadow-2xl p-6 border border-gray-800/50 min-w-[400px]">
                         {config.columns === 2 ? (
                           <div className="flex gap-8">
                             {config.content.map((section, index) => (
                               <div key={index} className="flex-1">
-                                <h3 className="text-[14px] font-semibold mb-3 text-gray-400">{section.section}</h3>
+                                <h3 className="text-sm font-semibold mb-4 text-gray-400 uppercase tracking-wider">{section.section}</h3>
                                 {section.items.map((item, itemIndex) => (
-                                  <div key={itemIndex} className="group p-3 hover:bg-gray-700 rounded-lg transition-colors">
+                                  <div key={itemIndex} className="group p-3 hover:bg-[#151924]/50 rounded-xl transition-all duration-300 mb-2">
                                     <div className="flex justify-between items-start">
                                       <div>
-                                        <p className="font-medium">{item.title}</p>
-                                        <p className="text-sm text-gray-400 mt-1">{item.description}</p>
+                                        <p className="font-medium text-white group-hover:text-blue-400 transition-colors">{item.title}</p>
+                                        <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.description}</p>
                                       </div>
-                                      <ChevronRight className="h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                      <ChevronRight className="h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity text-gray-400" />
                                     </div>
                                   </div>
                                 ))}
@@ -220,13 +228,13 @@ const Navbar = () => {
                         ) : (
                           <div className="space-y-2">
                             {config.content.map((item, index) => (
-                              <div key={index} className="group p-3 hover:bg-gray-700 rounded-lg transition-colors">
+                              <div key={index} className="group p-3 hover:bg-[#151924]/50 rounded-xl transition-all duration-300">
                                 <div className="flex justify-between items-start">
                                   <div>
-                                    <p className="font-medium">{item.title}</p>
-                                    <p className="text-sm text-gray-400 mt-1">{item.description}</p>
+                                    <p className="font-medium text-white group-hover:text-blue-400 transition-colors">{item.title}</p>
+                                    <p className="text-sm text-gray-400 mt-1 leading-relaxed">{item.description}</p>
                                   </div>
-                                  <ChevronRight className="h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity" />
+                                  <ChevronRight className="h-5 w-5 opacity-0 group-hover:opacity-100 transition-opacity text-gray-400" />
                                 </div>
                               </div>
                             ))}
@@ -238,31 +246,56 @@ const Navbar = () => {
                 </div>
               ))}
             </div>
-
-
-
-
           </div>
 
-          <button className="items-center space-x-4 lg:hidden flex" onClick={() => { setIsShowDropDown(!isShowDropDown) }}>
+          {/* Right Side Actions */}
+          <div className="flex items-center gap-4">
+            {/* Connect Wallet Button */}
+            <button className="hidden md:flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg hover:shadow-xl font-crypto">
+              <div className="w-2 h-2 bg-white rounded-full"></div>
+              Connect Wallet
+            </button>
 
-            <img src={`/support/user${isDark ? "" : "_dark"}.png`} height={37} width={37} />
-
-          </button>
-
+            {/* Mobile Menu Button */}
+            <button 
+              className="lg:hidden flex items-center justify-center w-12 h-12 bg-[#181c26]/50 rounded-xl border border-gray-800/50 hover:bg-[#181c26]/80 transition-all duration-300"
+              onClick={() => setIsShowDropDown(!isShowDropDown)}
+            >
+              <Menu className="w-6 h-6 text-gray-300" />
+            </button>
+          </div>
         </div>
       </nav>
 
+      {/* Mobile Menu */}
       {isShowDropDown && (
-        <div className="fixed inset-0 w-full h-full flex items-start justify-center">
-          <div className={`${isDark ? "bg-[#1e2026]": "bg-white"} w-full h-full rounded-lg shadow-lg overflow-hidden`}>
-            <div className="py-8 space-y-4">
+        <div className="fixed inset-0 w-full h-full flex items-start justify-center z-50">
+          <div className="bg-[#151924]/98 backdrop-blur-md w-full h-full rounded-lg shadow-2xl overflow-hidden border border-gray-800/50">
+            <div className="py-8 px-6 space-y-6">
               {/* Close button */}
               <button
                 onClick={() => setIsShowDropDown(false)}
-                className={`absolute top-4 right-4 ${isDark ? "text-gray-400 hover:text-gray-200" : "text-black hover:text-gray-600"}`}
+                className="absolute top-6 right-6 text-gray-400 hover:text-white transition-colors"
               >
                 <X className="w-6 h-6" />
+              </button>
+
+              {/* Mobile Logo */}
+              <div className="flex items-center gap-3 mb-8">
+                <img 
+                  className="h-8 w-auto" 
+                  src="/src/assets/images/logo-small.svg" 
+                  alt="TigerSwap Logo" 
+                />
+                <span className="text-xl font-bold bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                  TigerSwap
+                </span>
+              </div>
+
+              {/* Connect Wallet Button for Mobile */}
+              <button className="w-full flex items-center justify-center gap-2 px-6 py-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-xl font-medium hover:from-blue-600 hover:to-purple-600 transition-all duration-300 shadow-lg">
+                <div className="w-2 h-2 bg-white rounded-full"></div>
+                Connect Wallet
               </button>
 
               {/* Menu items */}
@@ -271,16 +304,15 @@ const Navbar = () => {
                   <div key={index} className="space-y-2">
                     <div
                       onClick={() => handleItemClick(item.title, item.subItems.length, item.link)}
-                      className={`flex items-center text-[16px] justify-between px-4 py-2 ${isDark ? "text-gray-200 hover:bg-gray-800" : "text-black hover:bg-gray-300" } rounded cursor-pointer`}
+                      className="flex items-center text-[16px] justify-between px-4 py-3 text-gray-200 hover:bg-[#181c26]/50 rounded-xl cursor-pointer transition-all duration-300"
                     >
                       <div className="flex items-center gap-3">
                         {item.icon}
-                        <span>{item.title}</span>
+                        <span className="font-medium">{item.title}</span>
                       </div>
                       {item.subItems.length > 0 && (
                         <ChevronDown
-                          className={`w-3 h-3 transition-transform duration-200 ${expandedItems[item.title] ? 'rotate-180' : ''
-                            }`}
+                          className={`w-4 h-4 transition-transform duration-200 ${expandedItems[item.title] ? 'rotate-180' : ''}`}
                         />
                       )}
                     </div>
@@ -289,7 +321,7 @@ const Navbar = () => {
                         {item.subItems.map((subItem, subIndex) => (
                           <div
                             key={subIndex}
-                            className={`${isDark ? "text-gray-400 hover:text-gray-200" : "text-black hover:text-gray-700"} py-1 cursor-pointer`}
+                            className="text-gray-400 hover:text-gray-200 py-2 px-4 cursor-pointer transition-colors"
                           >
                             {subItem.title}
                           </div>

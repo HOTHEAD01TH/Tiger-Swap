@@ -2,10 +2,9 @@ import { Box } from "@mui/material";
 import React, { useEffect, useState } from "react";
 
 import { Apple } from 'lucide-react';
-import FAQAccordion from '../components/Accordition';
 import Footer from '../components/Footer';
 import Navbar from "../components/Navbar";
-import { X, Newspaper } from "lucide-react";
+import { X, Newspaper, ArrowRight, Star, Shield, Zap, TrendingUp, Globe, Users, Award, Rocket } from "lucide-react";
 import { Button, Stack, useTheme, useMediaQuery } from "@mui/material";
 
 import { useNavigate } from "react-router-dom";
@@ -13,6 +12,8 @@ import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 
 import LaunchButton from "../components/Buttons/LaunchButton";
 import TVWidget from "../components/TVwidget"
+import HeroCard from "../components/hero-card";
+import CoolButton from "../components/cool-button";
 
 import { useSwapContext } from "../context/SwapContext";
 
@@ -67,7 +68,7 @@ const Home = () => {
     },
     {
       id: "2",
-      title: "FireSwap Market Update (2025-02-10)",
+      title: "TigerSwap Market Update (2025-02-10)",
       href: "https://www.binance.com/en/square/post/02-10-2025-binance-market-update-2025-02-10-20115963059665"
     },
     {
@@ -77,7 +78,7 @@ const Home = () => {
     },
     {
       id: "4",
-      title: "FireSwap Square Official",
+      title: "TigerSwap Square Official",
       href: "https://www.binance.com/en/square/profile/binance_square_official"
     },
     {
@@ -125,7 +126,6 @@ const Home = () => {
     return change >= 0 ? 'text-green-500' : 'text-red-500';
   };
 
-
   const handleDownload = () => {
     // Detect iOS devices
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
@@ -142,243 +142,351 @@ const Home = () => {
   };
 
   return (
-    <div>
+    <div className="bg-[#151924] min-h-screen">
+      {/* Diamond Background Pattern */}
+      <div className="fixed inset-0 overflow-hidden pointer-events-none">
+        <div className="absolute top-20 left-10 w-8 h-8 bg-[#181c26] transform rotate-45 opacity-20"></div>
+        <div className="absolute top-40 right-20 w-6 h-6 bg-[#181c26] transform rotate-45 opacity-15"></div>
+        <div className="absolute top-80 left-1/4 w-10 h-10 bg-[#181c26] transform rotate-45 opacity-10"></div>
+        <div className="absolute top-96 right-1/3 w-4 h-4 bg-[#181c26] transform rotate-45 opacity-25"></div>
+        <div className="absolute top-[500px] left-1/2 w-8 h-8 bg-[#181c26] transform rotate-45 opacity-20"></div>
+        <div className="absolute top-[600px] right-10 w-6 h-6 bg-[#181c26] transform rotate-45 opacity-15"></div>
+        <div className="absolute top-[700px] left-20 w-10 h-10 bg-[#181c26] transform rotate-45 opacity-10"></div>
+        <div className="absolute top-[800px] right-1/4 w-4 h-4 bg-[#181c26] transform rotate-45 opacity-25"></div>
+      </div>
+
       <Navbar />
-      <section className={` pt-20 ${isDark ? "bg-[#111827] text-white" : "bg-white text-[#222222"} `}>
+      
+      {/* Hero Section */}
+      <section className="relative pt-20 pb-32 overflow-hidden">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            {/* Left Content */}
+            <div className="flex-1 text-center lg:text-left lg:ml-8 lg:mt-8">
+              <div className="mb-8">
+                <div className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600/20 to-purple-600/20 border border-blue-500/30 rounded-full px-4 py-2 mb-6">
+                  <Star className="w-4 h-4 text-yellow-400" />
+                  <span className="text-sm text-gray-300 font-crypto">Trusted by 10M+ users worldwide</span>
+                </div>
+                
+                <h1 className="text-5xl lg:text-7xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-6 leading-tight font-crypto">
+                  The Future of
+                  <span className="block bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Crypto Trading
+                  </span>
+                </h1>
+                
+                <p className="text-xl text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-crypto">
+                  TigerSwap finds the lowest price for your trade across all exchanges and aggregators, 
+                  such as Uniswap and 1inch - and protects you from MEV, unlike the others.
+                </p>
+              </div>
 
-        <div className=" flex md:flex-row flex-col p-0">
-          <div className="">
-            <div className={`text-center mt-8 mb-8 ${isDark ? "text-white" : "text-[#111111]"} px-10`}>
-              <h1 className="text-[37px] my-3 font-bold text-left">Buy, Sell & Trade Cryptocurrencies</h1>
-              <h1 className={`text-[17px] text-left flex ${isDark ? "text-gray-300" : "text-gray-600"} font-exo`}>
-                FireSwap finds the lowest price for your trade across all exchanges and aggregators, such as Uniswap and 1inch - and protects you from MEV, unlike the others.
-              </h1>
-            </div>
-
-            <Stack
-              style={{ padding: "10px", zIndex: "9999" }}
-              alignItems="center"
-              spacing={4}
-            >
-              <LaunchButton
-                fullWidth={isSmallScreen}
-                sx={{ height: 40, px: 2 }}
-              />
-            </Stack>
-          </div>
-
-          <img
-              src={isDark ? "motion_dark.gif" : "motion_light.gif"}
-              className="relative w-full h-full max-w-[700px] mx-auto object-cover opacity-50 rounded-3xl"
-              alt="phone interface"
-            />
-
-
-          {/* <div className="relative max-w-[600px] aspect-video mx-auto overflow-hidden rounded-3xl">
-            <div className="absolute inset-0 bg-gradient-to-b from-black via-transparent to-black opacity-10 z-10" />
-            <div className="absolute inset-0 bg-gradient-to-r from-black via-transparent to-black opacity-10 z-10" />
-
-            <video
-              autoPlay
-              loop
-              muted
-              className="absolute inset-0 w-full h-full object-cover opacity-90 rounded-3xl"
-            >
-              <source src="/fire.MP4" />
-              fire effect
-            </video>
-
-            <img
-              src={isDark ? "motion_dark.gif" : "motion_light.gif"}
-              className="relative w-full h-full object-cover opacity-70 rounded-3xl"
-              alt="phone interface"
-            />
-          </div>
-          <style>{`
-            @keyframes float {
-              0%, 100% { transform: translateY(0px); }
-              50% { transform: translateY(-15px); }
-            }
-          `}</style> */}
-
-        </div>
-
-        {/* <div className="h-[400px]">
-          <TVWidget theme={isDark ? 'dark' : 'light'} symbol={'COINBASE:BTCUSD'} />
-        </div> */}
-
-        <div className="bg-[#111827] rounded-lg p-6 mb-8">
-          <div className="flex justify-between items-center mb-6">
-            <div className="flex gap-6">
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            {Object.entries(priceData).map(([symbol, data]) => (
-              <div key={symbol} className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <img src={data.icon} alt={data.name} className="w-8 h-8" />
+              {/* Features */}
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50">
+                  <div className="p-2 bg-blue-500/20 rounded-lg">
+                    <Zap className="w-5 h-5 text-blue-400" />
+                  </div>
                   <div>
-                    <span className="font-medium">{data.name}</span>
-                    <span className="text-gray-500 ml-2">{data.symbol}</span>
+                    <h3 className="font-semibold text-white font-crypto">Lightning Fast</h3>
+                    <p className="text-sm text-gray-400 font-crypto">Instant trades</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <div>${data.price?.toLocaleString(undefined, {
-                    minimumFractionDigits: 2,
-                    maximumFractionDigits: 2
-                  })}</div>
-                  <div className={getChangeColor(data.change)}>
-                    {formatPercentage(data.change)}
-                    {data.change >= 0 ? ' ↑' : ' ↓'}
+                
+                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50">
+                  <div className="p-2 bg-green-500/20 rounded-lg">
+                    <Shield className="w-5 h-5 text-green-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-white font-crypto">Secure</h3>
+                    <p className="text-sm text-gray-400 font-crypto">MEV protection</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50">
+                  <div className="p-2 bg-purple-500/20 rounded-lg">
+                    <TrendingUp className="w-5 h-5 text-purple-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-white font-crypto">Best Prices</h3>
+                    <p className="text-sm text-gray-400 font-crypto">Aggregated rates</p>
                   </div>
                 </div>
               </div>
-            ))}
+
+              {/* CTA Buttons */}
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                <CoolButton />
+                
+                <Button
+                  variant="outlined"
+                  sx={{
+                    height: 56,
+                    px: 8,
+                    border: '2px solid rgba(255, 255, 255, 0.2)',
+                    borderRadius: '16px',
+                    fontSize: '18px',
+                    fontWeight: '600',
+                    textTransform: 'none',
+                    color: 'white',
+                    '&:hover': {
+                      border: '2px solid rgba(255, 255, 255, 0.4)',
+                      background: 'rgba(255, 255, 255, 0.05)',
+                      transform: 'translateY(-2px)',
+                    }
+                  }}
+                  onClick={() => navigate('/market')}
+                >
+                  <span className="font-crypto">View Markets</span>
+                  <ArrowRight className="ml-2 w-5 h-5" />
+                </Button>
+              </div>
+            </div>
+
+            {/* Right Content - Hero Card */}
+            <div className="flex-1 relative flex justify-center">
+              <div className="transform scale-125">
+                <HeroCard />
+              </div>
+              
+              {/* Floating Elements */}
+              <div className="absolute -top-4 -right-4 w-20 h-20 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-full blur-xl"></div>
+              <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-gradient-to-br from-pink-500/20 to-orange-500/20 rounded-full blur-xl"></div>
+            </div>
           </div>
         </div>
+      </section>
 
-        <div className="px-2">
-            <Section3 />
-
-          {/* <div className={`${isDark ? "bg-[#1E2329]" : "bg-[#cbcbcb]"} mt-11 rounded-lg p-4 max-w-[700px] w-full mx-auto`}>
-            <div className="flex justify-between items-center mb-4">
-              <h3 className={` ${isDark ? "text-gray-300" : "text-black"} font-medium flex`}>
-                <Newspaper className={`w-4 h-4 my-auto`} />
-                &nbsp;News
-              </h3>
-              <button onClick={() => { window.location.href = "https://accounts.binance.com/en/register?" }} className={`text-sm ${isDark ? "text-gray-400" : "text-black"} `}>View All News ›</button>
-            </div>
-            <div className="space-y-4">
-              {newsItems.map((news, index) => (
-                <a href={news.href} key={index} className="flex" >
-                  <div className={`text-sm ${isDark ? "text-gray-300 hover:text-yellow-400" : "text-gray-700 hover:text-yellow-950"} cursor-pointer transition-colors`}>
-                    {news.title}
+      {/* Market Overview Section */}
+      <section className="py-20 bg-[#181c26]/30">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl font-bold text-white mb-4 font-crypto">Live Market Overview</h2>
+            <p className="text-gray-400 text-lg font-crypto">Track the latest cryptocurrency prices and trends</p>
+          </div>
+          
+          <div className="bg-[#181c26]/80 backdrop-blur-sm rounded-2xl p-8 border border-gray-800/50">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+              {Object.entries(priceData).map(([symbol, data]) => (
+                <div key={symbol} className="bg-[#151924]/50 rounded-xl p-6 border border-gray-800/30 hover:border-gray-700/50 transition-all duration-300 hover:transform hover:scale-105">
+                  <div className="flex items-center gap-3 mb-4">
+                    <img src={data.icon} alt={data.name} className="w-10 h-10 rounded-full" />
+                    <div>
+                      <h3 className="font-semibold text-white font-crypto">{data.name}</h3>
+                      <p className="text-sm text-gray-400 font-crypto">{symbol.toUpperCase()}</p>
+                    </div>
                   </div>
-                </a>
+                  <div className="space-y-2">
+                    <div className="text-2xl font-bold text-white font-crypto">
+                      ${data.price?.toLocaleString(undefined, {
+                        minimumFractionDigits: 2,
+                        maximumFractionDigits: 2
+                      })}
+                    </div>
+                    <div className={`text-sm font-medium ${getChangeColor(data.change)} font-crypto`}>
+                      {formatPercentage(data.change)}
+                      {data.change >= 0 ? ' ↗' : ' ↘'}
+                    </div>
+                  </div>
+                </div>
               ))}
             </div>
-          </div> */}
-        </div>
-
-      </section >
-
-      {/* section 2 */}
-      < section className={`${isDark ? "bg-[#111827]" : "bg-white text-black"} pt-36 w-full flex flex-wrap justify-center items-center gap-20`} >
-        {/* <div className="bg-[#1E2329] rounded-lg p-6 mb-8">
-          <div className="flex justify-between items-center mb-6">
-            <div className="flex gap-6">
-              <button className="font-medium text-white">Popular</button>
-              <button className="font-medium text-gray-500">New Listing</button>
-            </div>
-            <button className="text-sm text-gray-400">View All 350+ Coins ›</button>
           </div>
+        </div>
+      </section>
 
-          <div className="space-y-6">
-            {cryptoData.map((crypto) => (
-              <div key={crypto.name} className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  <img src={crypto.icon} alt={crypto.name} className="w-8 h-8" />
-                  <div>
-                    <span className="font-medium">{crypto.name}</span>
-                    <span className="text-gray-500 ml-2">{crypto.fullName}</span>
+      {/* Mobile App Section */}
+      <section className="py-20">
+        <div className="container mx-auto px-6">
+          <div className="flex flex-col lg:flex-row items-center gap-16">
+            <div className="flex-1 text-center lg:text-left">
+              <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6 font-crypto">
+                Trade on the go.
+                <span className="block bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                  Anywhere, anytime.
+                </span>
+              </h2>
+              <p className="text-xl text-gray-400 mb-8 font-crypto">
+                Download our mobile app and take your trading with you wherever you go. 
+                Available on iOS, Android, and desktop platforms.
+              </p>
+              
+              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start mb-8">
+                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50 hover:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                  <img className="w-12 h-12 object-contain" src="https://imgs.search.brave.com/VR4gIt2FgXK7RitVmVkdwI8GU1LDfWjK8eYuWQrXHyk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly8xMDAw/bG9nb3MubmV0L3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE2LzEw/L0FxdWEtdGhlbWVk/LWFwcGxlLWxvZ28t/NTAweDMxMy5wbmc" alt="macOS" />
+                  <div className="text-left">
+                    <p className="font-semibold text-white font-crypto">macOS</p>
+                    <p className="text-sm text-gray-400 font-crypto">Download for Mac</p>
                   </div>
                 </div>
-                <div className="text-right">
-                  <div>${crypto.price}</div>
-                  <div className="text-red-500">{crypto.change}%</div>
+                
+                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50 hover:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                  <img className="w-12 h-12 object-contain" src="https://imgs.search.brave.com/xL5-YcXo4PizHJAQqe7cARP8PgVrHtmrNdXOX6i_KCs/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9tYWls/bWV0ZW9yLmNvbS9s/b2dvcy9hc3NldHMv/UE5HL01pY3Jvc29m/dF9Mb2dvXzEyOHB4/LnBuZw" alt="Windows" />
+                  <div className="text-left">
+                    <p className="font-semibold text-white font-crypto">Windows</p>
+                    <p className="text-sm text-gray-400 font-crypto">Download for PC</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-3 p-4 bg-[#181c26]/50 rounded-xl border border-gray-800/50 hover:border-gray-700/50 transition-all duration-300 cursor-pointer">
+                  <img className="w-12 h-12 object-contain" src="https://imgs.search.brave.com/es91XeGf_tHLoaXckCj5manJ5Vfs9CWgRokrZ0_Uqlk/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly8xMDAw/bG9nb3MubmV0L3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE3LzAz/L0xJTlVYLUxPR08t/NDUzeDUwMC5wbmc" alt="Linux" />
+                  <div className="text-left">
+                    <p className="font-semibold text-white font-crypto">Linux</p>
+                    <p className="text-sm text-gray-400 font-crypto">Download for Linux</p>
+                  </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </div> */}
-
-
-
-        <div className='flex flex-col gap-10 justify-center items-center '>
-          <p className='text-5xl text-center  font-bold'> Trade on the go. Anywhere, <br /> anytime.</p>
-          <div>
-            <div className='flex justify-center items-center gap-3'>
-              <div className=''><img src="./qrcode.png" alt="" /></div>
-
-              <div className='hidden md:flex flex-col'>
-                <p className='text-sm font-thin text-gray-500'>Scan to Download App</p>
-                <p className='text-md  '>iOS and Android</p>
+              
+             
+            </div>
+            
+            <div className="flex-1">
+              <div className="relative">
+                <div className="absolute inset-0 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-3xl blur-3xl"></div>
+                <img
+                  src={isDark ? "motion_dark.gif" : "motion_light.gif"}
+                  className="relative w-full max-w-md mx-auto object-cover rounded-3xl"
+                  alt="mobile app interface"
+                />
               </div>
             </div>
           </div>
-          <div className='flex gap-10'>
-            <div className='flex flex-col gap-1 p-4  rounded-lg hover:bg-gray-800 transition-colors'>
-              <img className='w-14 h-14 object-contain' src="https://imgs.search.brave.com/VR4gIt2FgXK7RitVmVkdwI8GU1LDfWjK8eYuWQrXHyk/rs:fit:860:0:0:0/g:ce/aHR0cHM6Ly8xMDAw/bG9nb3MubmV0L3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE2LzEw/L0FxdWEtdGhlbWVk/LWFwcGxlLWxvZ28t/NTAweDMxMy5wbmc" alt="" />
-              <p>Macos</p>
+        </div>
+      </section>
+
+      {/* Section3 */}
+      <div className="px-6">
+        <Section3 />
+      </div>
+
+      {/* New Features Section */}
+      <section className="py-20 bg-gradient-to-br from-[#151924] to-[#1a1f2e]">
+        <div className="container mx-auto px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl lg:text-6xl font-bold text-white mb-6 font-crypto">
+              Why Choose
+              <span className="block bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+                TigerSwap?
+              </span>
+            </h2>
+            <p className="text-xl text-gray-400 max-w-3xl mx-auto font-crypto">
+              Experience the next generation of decentralized trading with cutting-edge features designed for modern traders.
+            </p>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <div className="bg-[#181c26]/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800/30 hover:border-blue-500/50 transition-all duration-300 hover:transform hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-blue-500/20 to-purple-500/20 rounded-2xl flex items-center justify-center mb-6">
+                <Globe className="w-8 h-8 text-blue-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-4 font-crypto">Multi-Chain Support</h3>
+              <p className="text-gray-400 font-crypto">
+                Trade across multiple blockchains including Ethereum, BSC, Polygon, and more with seamless cross-chain functionality.
+              </p>
             </div>
-            <div className='flex flex-col gap-1  p-4  rounded-lg hover:bg-gray-800 transition-colors'>
-              <img className='w-14 h-14 object-contain' src="https://imgs.search.brave.com/xL5-YcXo4PizHJAQqe7cARP8PgVrHtmrNdXOX6i_KCs/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly9tYWls/bWV0ZW9yLmNvbS9s/b2dvcy9hc3NldHMv/UE5HL01pY3Jvc29m/dF9Mb2dvXzEyOHB4/LnBuZw" alt="" />
-              <p>Windows</p>
+            
+            <div className="bg-[#181c26]/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800/30 hover:border-green-500/50 transition-all duration-300 hover:transform hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-green-500/20 to-emerald-500/20 rounded-2xl flex items-center justify-center mb-6">
+                <Shield className="w-8 h-8 text-green-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-4 font-crypto">Advanced Security</h3>
+              <p className="text-gray-400 font-crypto">
+                Built with enterprise-grade security protocols, MEV protection, and real-time threat detection to keep your assets safe.
+              </p>
             </div>
-            <div className='flex flex-col gap-1 p-4  rounded-lg hover:bg-gray-800 transition-colors'>
-              <img className='w-14 h-14 object-contain' src="https://imgs.search.brave.com/es91XeGf_tHLoaXckCj5manJ5Vfs9CWgRokrZ0_Uqlk/rs:fit:500:0:0:0/g:ce/aHR0cHM6Ly8xMDAw/bG9nb3MubmV0L3dw/LWNvbnRlbnQvdXBs/b2Fkcy8yMDE3LzAz/L0xJTlVYLUxPR08t/NDUzeDUwMC5wbmc" alt="" />
-              Linux
+            
+            <div className="bg-[#181c26]/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800/30 hover:border-purple-500/50 transition-all duration-300 hover:transform hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-purple-500/20 to-pink-500/20 rounded-2xl flex items-center justify-center mb-6">
+                <Rocket className="w-8 h-8 text-purple-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-4 font-crypto">Lightning Speed</h3>
+              <p className="text-gray-400 font-crypto">
+                Execute trades in milliseconds with our optimized infrastructure and advanced routing algorithms.
+              </p>
+            </div>
+            
+            <div className="bg-[#181c26]/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800/30 hover:border-yellow-500/50 transition-all duration-300 hover:transform hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-yellow-500/20 to-orange-500/20 rounded-2xl flex items-center justify-center mb-6">
+                <Award className="w-8 h-8 text-yellow-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-4 font-crypto">Best Execution</h3>
+              <p className="text-gray-400 font-crypto">
+                Get the best prices across all major DEXs and aggregators with our intelligent order routing system.
+              </p>
+            </div>
+            
+            <div className="bg-[#181c26]/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800/30 hover:border-red-500/50 transition-all duration-300 hover:transform hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-red-500/20 to-pink-500/20 rounded-2xl flex items-center justify-center mb-6">
+                <Users className="w-8 h-8 text-red-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-4 font-crypto">Community Driven</h3>
+              <p className="text-gray-400 font-crypto">
+                Join our vibrant community of traders and developers. Your feedback shapes the future of TigerSwap.
+              </p>
+            </div>
+            
+            <div className="bg-[#181c26]/50 backdrop-blur-sm rounded-2xl p-8 border border-gray-800/30 hover:border-cyan-500/50 transition-all duration-300 hover:transform hover:scale-105">
+              <div className="w-16 h-16 bg-gradient-to-br from-cyan-500/20 to-blue-500/20 rounded-2xl flex items-center justify-center mb-6">
+                <TrendingUp className="w-8 h-8 text-cyan-400" />
+              </div>
+              <h3 className="text-2xl font-bold text-white mb-4 font-crypto">Analytics & Insights</h3>
+              <p className="text-gray-400 font-crypto">
+                Advanced trading analytics, portfolio tracking, and market insights to help you make informed decisions.
+              </p>
             </div>
           </div>
         </div>
-      </section >
+      </section>
 
-      < div >
-        <FAQAccordion />
-      </div >
+      <Footer />
+      
+      {/* Cookie Banner */}
+      {isVisible && (
+        <div className="fixed bottom-5 left-1/2 -translate-x-1/2 w-[98%] max-w-2xl bg-[#181c26]/95 backdrop-blur-sm rounded-2xl p-6 text-white border border-gray-800/50 shadow-2xl">
+          <button
+            onClick={() => setIsVisible(false)}
+            className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
 
-      {/* section 4 */}
-      {/* < div className={`${isDark ? "bg-[#1e2329]" : "bg-white text-black"} w-full pt-12 pb-12 flex flex-col gap-6`} >
-        <h1 className='text-center text-3xl'>Start earning today</h1>
-        <button className='flex justify-center items-center bg-yellow-400 rounded-md w-44 m-auto h-12 text-black'>Sign Up Now</button>
-      </div > */}
-      {/* {section} */}
-      < Footer />
-      {isVisible && <div className="fixed bottom-5 left-1/2 -translate-x-1/2 w-[98%] bg-[#0C111B] bg-opacity-90 rounded-lg p-4 text-white">
-        <button
-          onClick={() => setIsVisible(false)}
-          className="absolute top-2 right-2 text-gray-400 hover:text-white"
-        >
-          <X className="w-4 h-4" />
-        </button>
+          <div className="flex items-start space-x-4">
+            <div className="flex-shrink-0">
+              <img
+                src="/cookies.webp"
+                alt="Cookie icon"
+                className="w-12 h-12 rounded-full"
+              />
+            </div>
 
-        <div className="flex items-start space-x-3">
-          <div className="flex-shrink-0">
-            <img
-              src="/cookies.webp"
-              alt="Cookie icon"
-              className="w-10 h-10 rounded-full"
-            />
-          </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-lg font-semibold mb-2 font-crypto">We use cookies</h3>
+              <p className="text-sm text-gray-300 mb-4 font-crypto">
+                We use cookies to ensure that we give you the best experience on our website.
+                For more info read our <span className="text-blue-400 cursor-pointer hover:underline">Privacy Policy</span>
+              </p>
 
-          <div className="flex-1 min-w-0">
-            <p className="text-sm mb-1">
-              We use cookies to ensure that we give you the best experience on our website.
-            </p>
-            <p className="text-sm text-blue-400">
-              For more info read <span className="cursor-pointer hover:underline">Privacy Policy</span>
-            </p>
+              <div className="flex space-x-3">
+                <button
+                  onClick={() => setIsVisible(false)}
+                  className="px-6 py-2 bg-gradient-to-r from-blue-500 to-purple-500 text-white rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all duration-300 text-sm font-medium font-crypto"
+                >
+                  I agree
+                </button>
 
-            <div className="mt-3 flex space-x-3">
-              <button
-                onClick={() => setIsVisible(false)}
-                className="px-8 py-1 bg-blue-500 text-white rounded hover:bg-blue-600 text-sm"
-              >
-                I agree
-              </button>
-
-              <button
-                onClick={() => setIsVisible(false)}
-                className="px-6 py-1 bg-gray-800 text-white rounded hover:bg-gray-700 text-sm"
-              >
-                Decline
-              </button>
+                <button
+                  onClick={() => setIsVisible(false)}
+                  className="px-6 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-700 transition-colors text-sm font-medium font-crypto"
+                >
+                  Decline
+                </button>
+              </div>
             </div>
           </div>
         </div>
-      </div>}
-    </div >
+      )}
+    </div>
   );
 };
 
