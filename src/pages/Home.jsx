@@ -171,16 +171,21 @@ const Home = () => {
                    <span className="text-xs lg:text-sm text-gray-300 font-crypto">Trusted by 10M+ users worldwide</span>
                  </div>
                  
-                 <h1 className="text-4xl lg:text-5xl xl:text-7xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-4 lg:mb-6 leading-tight font-crypto">
-                   The Future of
-                   <span className="block bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent">
-                     Crypto Trading
-                   </span>
-                 </h1>
+                                   <h1 className="text-5xl sm:text-6xl lg:text-5xl xl:text-7xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-4 lg:mb-6 leading-tight font-crypto">
+                    The Future of
+                    <span className="block bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent">
+                      Crypto Trading
+                    </span>
+                  </h1>
                  
                                    <p className="text-base lg:text-xl text-gray-400 mb-6 lg:mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-crypto">
-                    TigerSwap finds the lowest price for your trade across all exchanges and aggregators, 
-                    such as Uniswap and 1inch - and protects you from MEV, unlike the others.
+                    <span className="block lg:hidden">
+                      TigerSwap finds the lowest price for your trade across all exchanges and aggregators.
+                    </span>
+                    <span className="hidden lg:block">
+                      TigerSwap finds the lowest price for your trade across all exchanges and aggregators, 
+                      such as Uniswap and 1inch - and protects you from MEV, unlike the others.
+                    </span>
                   </p>
                </div>
 
