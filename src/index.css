@@ -59,4 +59,50 @@ body {
 .animate-float {
   animation: float 3s ease-in-out infinite;
 }
+
+/* Bounce In Down Animation */
+@keyframes bounceInDown {
+  0% {
+    opacity: 0;
+    transform: translateY(-3000px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(30px);
+  }
+  80% {
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-bounce-in-down {
+  animation: bounceInDown 3s ease-out;
+}
+
+/* Bounce In Right Animation */
+@keyframes bounceInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(3000px);
+  }
+  60% {
+    opacity: 1;
+    transform: translateX(-30px);
+  }
+  80% {
+    transform: translateX(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate-bounce-in-right {
+  animation: bounceInRight 3s ease-out;
+}
   
