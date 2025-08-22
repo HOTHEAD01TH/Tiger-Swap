@@ -1,0 +1,46 @@
+{
+  "name": "1inch-clone",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview --host"
+  },
+  "dependencies": {
+    "@dynamic-labs/ethereum": "^4.25.3",
+    "@dynamic-labs/sdk-react-core": "^4.25.3",
+    "@dynamic-labs/wagmi-connector": "^4.25.3",
+    "@emotion/react": "^11.10.6",
+    "@emotion/styled": "^11.10.6",
+    "@fontsource/roboto": "^4.5.8",
+    "@mui/icons-material": "^5.11.9",
+    "@mui/material": "^5.11.10",
+    "@stacks/common": "^7.0.2",
+    "@tanstack/react-query": "^5.83.0",
+    "axios": "^1.7.9",
+    "buffer": "^6.0.3",
+    "crypto-js": "^4.2.0",
+    "ethers": "^6.13.5",
+    "lucide-react": "^0.474.0",
+    "notistack": "^2.0.8",
+    "react": "^18.2.0",
+    "react-countup": "^6.4.1",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.8.1",
+    "react-use-measure": "^2.1.1",
+    "tailwindcss": "^3.4.1",
+    "viem": "^2.33.0",
+    "wagmi": "^2.16.0"
+  },
+  "devDependencies": {
+    "@rollup/plugin-commonjs": "^28.0.2",
+    "@types/react": "^18.0.27",
+    "@types/react-dom": "^18.0.10",
+    "@vitejs/plugin-react": "^3.1.0",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8",
+    "vite": "^4.1.0"
+  }
+}

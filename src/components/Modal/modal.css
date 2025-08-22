@@ -1,0 +1,39 @@
+/* src/Modal.css */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .modal-content {
+    background: rgb(22, 22, 22);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    border-radius: 8px;
+    position: relative;
+    width: 50%;
+    max-width: 370px;
+  }
+  
+  .modal-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+  }
+  
+  .btnOkay {
+    background-color: white;
+    opacity: 10%;
+    padding: 10px;
+  }
