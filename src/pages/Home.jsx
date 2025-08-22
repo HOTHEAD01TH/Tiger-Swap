@@ -178,9 +178,10 @@ const Home = () => {
                    </span>
                  </h1>
                  
-                 <p className="text-base lg:text-xl text-gray-400 mb-6 lg:mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-crypto">
-                   TigerSwap finds the lowest price for your trade across all exchanges and aggregators.
-                 </p>
+                                   <p className="text-base lg:text-xl text-gray-400 mb-6 lg:mb-8 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-crypto">
+                    TigerSwap finds the lowest price for your trade across all exchanges and aggregators, 
+                    such as Uniswap and 1inch - and protects you from MEV, unlike the others.
+                  </p>
                </div>
 
               {/* Features */}
