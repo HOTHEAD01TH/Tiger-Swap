@@ -2,6 +2,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { useNavigate } from "react-router-dom";
 
+
 const Button = ({ children = "Trade Now", onClick, ...props }) => {
   const navigate = useNavigate();
   
@@ -232,9 +233,11 @@ const StyledWrapper = styled.div`
     float: left;
     transition: .5s linear;
     position: relative;
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     padding: 8px;
-    margin: -10px -15.5px;
+    margin: -10px 0;
     background: transparent;
     text-transform: uppercase;
     font-weight: 900;

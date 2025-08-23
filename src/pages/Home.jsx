@@ -14,7 +14,7 @@ import LaunchButton from "../components/Buttons/LaunchButton";
 import TVWidget from "../components/TVwidget"
 import HeroCard from "../components/hero-card";
 import CoolButton from "../components/cool-button";
-import tigerimage from "../assets/tiger.png";
+import tigerimage from "../assets/hero.png";
 
 import { useSwapContext } from "../context/SwapContext";
 
@@ -165,11 +165,11 @@ const Home = () => {
              {/* Left Content */}
              <div className="flex-1 text-center lg:text-left lg:ml-16 lg:mt-16 animate-bounce-in-down">
                <div className="mb-6 lg:mb-8">
-                 <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-500/30 rounded-full px-3 py-1 lg:px-4 lg:py-2 mb-4 lg:mb-6">
-                   <Star className="w-3 h-3 lg:w-4 lg:h-4 text-yellow-400" />
-                   
-                   <span className="text-xs lg:text-sm text-gray-300 font-crypto">Trusted by 10M+ users worldwide</span>
-                 </div>
+                                   <div className="inline-flex items-center gap-2 bg-gradient-to-r from-yellow-600/20 to-orange-600/20 border border-yellow-500/30 rounded-full px-3 py-1 lg:px-4 lg:py-2 mb-4 lg:mb-6 mt-8 lg:mt-0">
+                    <Star className="w-3 h-3 lg:w-4 lg:h-4 text-yellow-400" />
+                    
+                    <span className="text-xs lg:text-sm text-gray-300 font-crypto">Trusted by 10M+ users worldwide</span>
+                  </div>
                  
                                    <h1 className="text-5xl sm:text-6xl lg:text-5xl xl:text-7xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent mb-4 lg:mb-6 leading-tight font-crypto">
                     The Future of
@@ -211,7 +211,7 @@ const Home = () => {
                    <img 
                      src={tigerimage} 
                      alt="Tiger" 
-                     className="w-full max-w-xs sm:max-w-sm lg:max-w-lg xl:max-w-xl object-contain transform scale-100"
+                     className="w-full max-w-[200px] sm:max-w-[250px] lg:max-w-[300px] xl:max-w-[350px] object-contain transform scale-100"
                    />
                    {/* Fade overlay - more visible with stronger gradient */}
                    <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-transparent via-30% to-[#151924] to-100% pointer-events-none"></div>
