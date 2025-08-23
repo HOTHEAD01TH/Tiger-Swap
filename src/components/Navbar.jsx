@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { ChevronDown, ChevronRight, Headphones, Globe, DollarSign, Bitcoin, BarChart2, ArrowLeftRight, Coins, Users, Download, X, Menu } from 'lucide-react';
 import { useNavigate } from "react-router-dom";
 import { useSwapContext } from '../context/SwapContext';
-import logo from "../assets/loader-logo1.png";
+import logo from "../assets/tiger.webp";
 
 const Navbar = () => {
   const [isShowDropDown, setIsShowDropDown] = useState(false);
@@ -168,14 +168,17 @@ const Navbar = () => {
   return (
     <>
       {/* Main Navbar */}
-      <div className="fixed top-0 left-0 w-full bg-[#151924]/95 backdrop-blur-md border-b border-[#181c26]/50 z-[99999]">
+      <div className="fixed top-0 left-0 w-full bg-[#000000] backdrop-blur-md border-b border-[#181c26]/50 z-[99999]">
         <nav className="relative">
           <div className="flex justify-between items-center px-6 h-20">
             {/* Logo */}
             <div className="flex items-center">
               <div className="flex items-center gap-3">
-                <img 
+                <img
                   className="h-10 w-auto" 
+                  autoPlay
+                  loop
+                  muted
                   src={logo}
                   alt="TigerSwap Logo" 
                 />
@@ -267,14 +270,18 @@ const Navbar = () => {
 
               {/* Mobile Logo */}
               <div className="flex items-center gap-3 mb-8">
-                <img 
+                <img
                   className="h-8 w-auto" 
+                  autoPlay
+                  loop
+                  muted
                   src={logo}
                   alt="TigerSwap Logo" 
                 />
                 <span className="text-xl font-bold bg-gradient-to-r from-yellow-400 via-orange-400 to-yellow-600 bg-clip-text text-transparent font-crypto">
                   TigerSwap
                 </span>
+                muted
               </div>
 
               {/* Connect Wallet Button for Mobile */}
