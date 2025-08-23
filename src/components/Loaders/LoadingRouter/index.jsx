@@ -1,6 +1,6 @@
 import { Box, Container, Stack, keyframes } from "@mui/material";
 import React from "react";
-import LoadingLogo from "../../../assets/tiger.webp";
+import LoadingLogo from "../../../assets/tiger-loaders.mp4";
 
 const animate = keyframes`
   0% {
@@ -37,12 +37,16 @@ const LoadingRouter = () => {
             animation: `${animate} 3s infinite ease`,
           }}
         >
-          <img
+          <video
             src={LoadingLogo}
             style={{
               width: "100%",
               objectFit: "contain",
             }}
+            autoPlay
+            loop
+            muted
+            playsInline
           />
         </Box>
       </Container>
