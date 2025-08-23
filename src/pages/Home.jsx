@@ -15,6 +15,8 @@ import TVWidget from "../components/TVwidget"
 import HeroCard from "../components/hero-card";
 import CoolButton from "../components/cool-button";
 import tigerimage from "../assets/hero.png";
+import hero1 from "../assets/hero1.png";
+import hero2 from "../assets/hero2.png";
 
 import { useSwapContext } from "../context/SwapContext";
 
@@ -28,6 +30,17 @@ const Home = () => {
   const [isVisible, setIsVisible] = useState(true);
 
   const [priceData, setPriceData] = useState({});
+  
+  const [currentHeroImage, setCurrentHeroImage] = useState(0);
+  const heroImages = [tigerimage, hero1, hero2];
+  
+  // Debug: Log image sources
+  console.log('Image sources:', {
+    tigerimage,
+    hero1,
+    hero2,
+    heroImages
+  });
 
   const navigate = useNavigate();
 
@@ -88,6 +101,18 @@ const Home = () => {
       href: "https://www.binance.com/en/square/post/20112170743138"
     },
   ];
+
+  // Hero image transition effect
+  useEffect(() => {
+    console.log('Hero images loaded:', heroImages);
+    console.log('Current hero image index:', currentHeroImage);
+    
+    const interval = setInterval(() => {
+      setCurrentHeroImage((prev) => (prev + 1) % heroImages.length);
+    }, 3000); // Change image every 3 seconds
+
+    return () => clearInterval(interval);
+  }, [heroImages.length, currentHeroImage]);
 
   useEffect(() => {
     const fetchPriceData = async () => {
@@ -207,17 +232,23 @@ const Home = () => {
                          {/* Right Content - Tiger Image */}
              <div className="flex-1 relative flex justify-center lg:mt-16 animate-bounce-in-right">
                <div className="relative">
-                 <div className="relative overflow-hidden">
-                   <img 
-                     src={tigerimage} 
-                     alt="Tiger" 
-                     className="w-full max-w-[200px] sm:max-w-[250px] lg:max-w-[300px] xl:max-w-[350px] object-contain transform scale-100"
-                   />
-                   {/* Fade overlay - more visible with stronger gradient */}
-                   <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-transparent via-30% to-[#151924] to-100% pointer-events-none"></div>
-                   {/* Additional fade layer for better visibility */}
-                   <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-32 bg-gradient-to-t from-[#151924] to-transparent pointer-events-none"></div>
-                 </div>
+                                   <div className="relative overflow-hidden w-full max-w-[250px] sm:max-w-[300px] lg:max-w-[400px] xl:max-w-[450px] h-[250px] sm:h-[300px] lg:h-[400px] xl:h-[450px]">
+                    {/* Show current hero image with fallback */}
+                    <img 
+                      src={heroImages[currentHeroImage]} 
+                      alt="Tiger" 
+                      className="w-full h-full object-contain transition-all duration-1000 ease-in-out animate-float"
+                      key={currentHeroImage}
+                      style={{
+                        animation: 'heroImageChange 1s ease-in-out'
+                      }}
+                    />
+                    
+                    {/* Fade overlay - more visible with stronger gradient */}
+                    <div className="absolute inset-0 bg-gradient-to-b from-transparent from-0% via-transparent via-30% to-[#151924] to-100% pointer-events-none"></div>
+                    {/* Additional fade layer for better visibility */}
+                    <div className="absolute bottom-0 left-0 right-0 h-16 sm:h-32 bg-gradient-to-t from-[#151924] to-transparent pointer-events-none"></div>
+                  </div>
                </div>
               
               {/* Floating Elements */}

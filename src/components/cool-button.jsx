@@ -54,7 +54,7 @@ const StyledWrapper = styled.div`
     border: 3px solid #f09330;
     border-radius: 10px;
     transition: all .3s ease-in-out;
-    font-family: 'Rajdhani', 'Orbitron', sans-serif;
+    font-family: 'Brasblus', sans-serif;
     width: 230px;
     height: 65px;
     overflow: hidden;
@@ -242,6 +242,7 @@ const StyledWrapper = styled.div`
     text-transform: uppercase;
     font-weight: 900;
     text-align: center;
+    font-family: 'Brasblus', sans-serif;
   }
 
   .box:hover {

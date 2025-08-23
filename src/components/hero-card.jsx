@@ -149,7 +149,7 @@ const StyledWrapper = styled.div`
     width: 40px;
     border-radius: 12px;
     color: #a7a7a7;
-    font-family: 'Rajdhani', 'Orbitron', sans-serif;
+    font-family: 'Brasblus', sans-serif;
     font-size: 8px;
     font-weight: 600;
     cursor: pointer;
@@ -191,7 +191,7 @@ const StyledWrapper = styled.div`
     flex-direction: column;
     padding: 0 20px;
     font-weight: 500;
-    font-family: 'Rajdhani', 'Orbitron', sans-serif;
+    font-family: 'Brasblus', sans-serif;
   }
   .main-texts .title {
     background-image: linear-gradient(to top left, #92400e, #f9d86d, #a6a6a6);

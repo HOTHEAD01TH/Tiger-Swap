@@ -24,7 +24,7 @@ export default {
         poiret: ['"Poiret One'],
         orbitron: ['"Orbitron"', ...defaultTheme.fontFamily.sans],
         rajdhani: ['"Rajdhani"', ...defaultTheme.fontFamily.sans],
-        crypto: ['"Rajdhani"', '"Orbitron"', ...defaultTheme.fontFamily.sans],
+        crypto: ['"Brasblus"', ...defaultTheme.fontFamily.sans],
       }
     },
   },

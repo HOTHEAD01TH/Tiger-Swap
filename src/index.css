@@ -1,3 +1,5 @@
+
+
 @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;500;600;700&display=swap');
 
@@ -5,6 +7,24 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Brasblus Font Family */
+@font-face {
+  font-family: 'Brasblus';
+  src: url('./assets/Misc/Brasblus.woff') format('woff'),
+       url('./assets/Misc/Brasblus.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Brasblus';
+  src: url('./assets/Misc/Brasblus.woff') format('woff'),
+       url('./assets/Misc/Brasblus.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   --background: #ffffff;
   --foreground: #171717;
@@ -104,5 +124,82 @@ body {
 
 .animate-bounce-in-right {
   animation: bounceInRight 3s ease-out;
+}
+
+/* Hero Image Transition Animations */
+.hero-image-transition {
+  transition: opacity 1s ease-in-out, transform 1s ease-in-out;
+}
+
+.hero-image-fade-in {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-image-fade-out {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+/* Hero image floating animation */
+@keyframes heroFloat {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+.hero-image-float {
+  animation: heroFloat 4s ease-in-out infinite;
+}
+
+/* Smooth image cycling animation */
+@keyframes heroCycle {
+  0%, 33.33% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  33.34%, 66.66% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  66.67%, 100% {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+}
+
+.hero-image-1 {
+  animation: heroCycle 9s infinite;
+}
+
+.hero-image-2 {
+  animation: heroCycle 9s infinite 3s;
+}
+
+.hero-image-3 {
+  animation: heroCycle 9s infinite 6s;
+}
+
+/* Hero Image Change Animation */
+@keyframes heroImageChange {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.95);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hero-image-change {
+  animation: heroImageChange 1s ease-in-out;
 }
   

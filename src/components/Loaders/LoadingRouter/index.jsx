@@ -27,7 +27,7 @@ const LoadingRouter = () => {
       sx={{
         height: "100vh",
         width: "100vw",
-        bgcolor: "background.dark",
+        bgcolor: "#000000",
         overflow: "hidden",
       }}
     >
